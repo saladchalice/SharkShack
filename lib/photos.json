@@ -10,10 +10,10 @@
 
 
   { "src": "images/photos/x8.jpg", "name": "xlerator", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2025"] },
-  { "src": "images/photos/icelake.jpg", "name": "ice lake", "tags": ["canada", "sony cybershot DSC-HX100V", "landscape", "2023"] },
+  { "src": "images/photos/icelake.jpg", "name": "ice lake", "tags": ["canada", "banff national park", "sony cybershot DSC-HX100V", "landscape", "2023"] },
   { "src": "images/photos/joshuatree.jpg", "name": "joshua tree overlook", "description": "at the top of this peak rested a fat seal...", "tags": ["california", "usa", "nature", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/alley.jpg", "name": "montreal alley", "tags": ["canada", "montreal", "sony cybershot DSC-HX100V", "2024"] },
-  { "src": "images/photos/rev.jpg", "name": "revolucion", "description": "gino and cole... flying...", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2025"] },
+  { "src": "images/photos/rev.jpg", "name": "revolucion", "description": "gino and cole... flying...", "tags": ["california", "knott's berry farm", "usa", "sony cybershot DSC-HX100V", "2025"] },
   { "src": "images/photos/joshuatree2.jpg", "name": "joshua tree overlook 2", "tags": ["california", "joshua tree", "usa", "nature", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/float.jpg", "name": "banff national park lake", "tags": ["canada", "sony cybershot DSC-HX100V", "landscape", "2023"] },
   { "src": "images/photos/louise.jpg", "name": "lac louise", "tags": ["canada", "lac louise", "sony cybershot DSC-HX100V", "landscape", "2023"] },
@@ -23,7 +23,7 @@
 
   { "src": "images/photos/olympic.jpg", "name": "olympic national park", "tags": ["washington", "usa", "iphone", "2023"] },
   { "src": "images/photos/cathedral.jpg", "name": "notre dame de montreal", "tags": ["canada", "montreal", "sony cybershot DSC-HX100V", "2024"] },
-  { "src": "images/photos/napoleon.jpg", "name": "a very eventful birthday", "tags": ["usa", "san diego", "sony cybershot DSC-HX100V", "2024"] },
+  { "src": "images/photos/napoleon.jpg", "name": "a very eventful birthday", "tags": ["usa", "california", "la jolla", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/olympic3.jpg", "name": "olympic national park", "tags": ["washington", "seattle", "usa", "iphone", "2023"] },
 
   { "src": "images/photos/schweiz.jpg", "name": "switzerland", "tags": ["switzerland", "bern", "sony cybershot DSC-HX100V", "2019"] },
@@ -37,7 +37,7 @@
   { "src": "images/photos/montreal.jpg", "name": "montreal", "tags": ["canada", "iphone", "2024"] },
   { "src": "images/photos/ireland.jpg", "name": "ireland", "tags": ["ireland", "iphone", "2023"] },
   { "src": "images/photos/giraffe.jpg", "name": "giraffe in palm springs", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2025"] },
-  { "src": "images/photos/schweiz2.jpg", "name": "switzerland", "tags": ["switzerland", "sony cybershot DSC-HX100V", "2019"] },
+  { "src": "images/photos/schweiz2.jpg", "name": "switzerland overlook", "tags": ["switzerland", "sony cybershot DSC-HX100V", "2019"] },
   { "src": "images/photos/horizon.jpg", "name": "sunset from an airplane window", "tags": ["california", "san diego bay", "usa", "sony cybershot DSC-HX100V", "2022"] },
 
   { "src": "images/photos/dragon.jpg", "name": "dragonfly in palm springs", "tags": ["california", "palm springs zoo", "usa", "sony cybershot DSC-HX100V", "2025"] },
