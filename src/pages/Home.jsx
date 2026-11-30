@@ -195,7 +195,7 @@ function Home() {
                   on this site you will be able to view my personal projects, ranging from my{" "}
                   <span style={{ color: "#cea535" }}>data science projects</span>{" "}
                   to my <span style={{ color: "#d11313" }}>photography</span> to
-                  my <span style={{ color: "#0279BB" }}>art</span>! the site is a work in progress, so make sure to check in every once in a while to see the latest updates!
+                  my <span style={{ color: "#0279BB" }}>visual art</span>. the site is a work in progress, so make sure to check in every once in a while to see the latest updates!
                 </p>
                 <div id="gifs2click">
                   <a
@@ -282,15 +282,11 @@ function Home() {
             <div id="intro-container">
               <section className="text">
                 <p className="animate-about">
-                  <span id="emphasis">hi, i'm eddie!</span> i'm a data scientist
-                  and artist based out of san diego, california.
+                  <span id="emphasis">hi, i'm eddie.</span> i'm an artist and software engineer
+                  based out of san diego, california (though maybe not for much longer).
                 </p>
                 <p className="animate-about-2">
-                  i have experience building automated data pipelines and
-                  analyzing complex datasets. when i'm not working with data, i
-                  enjoy painting portraits, urban sketching, and exploring new
-                  languages and cultures. feel free to reach out at any of my
-                  socials linked below!
+                 i am currently interested in learning french/spanish, zinemaking, and taking pictures of my fat, lazy cat. you can reach me at any of the links below.
                 </p>
               </section>
 
@@ -357,7 +353,7 @@ function Home() {
 
         {/* Footer */}
         <footer className="footer">
-          <p>© 2025 Edward Lu. All rights reserved.</p>
+          <p>© 2026 Edward Lu. All rights reserved.</p>
         </footer>
       </div>
     </div>
