@@ -1,4 +1,14 @@
 [
+  { "src": "images/photos/san_francisco/bay bridge.jpg", "name": "san francisco bay", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/san_francisco/car.jpg", "name": "lovebirds", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/san_francisco/car2.jpg", "name": "from above", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/san_francisco/chinatown.jpg", "name": "chinatown", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
+
+  { "src": "images/photos/vienna/church2.png", "name": "aus vienna mit love", "tags": ["vienna", "austria",  "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/vienna/cemetery.jpg", "name": "cimitiere des rois", "tags": ["vienna", "austria", "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/vienna/love.jpg", "name": "before sunrise", "tags": ["vienna", "austria", "sony cybershot DSC-HX100V", "2026"] },
+
+
   { "src": "images/photos/x8.jpg", "name": "xlerator", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2025"] },
   { "src": "images/photos/icelake.jpg", "name": "ice lake", "tags": ["canada", "sony cybershot DSC-HX100V", "landscape", "2023"] },
   { "src": "images/photos/joshuatree.jpg", "name": "joshua tree overlook", "description": "at the top of this peak rested a fat seal...", "tags": ["california", "usa", "nature", "sony cybershot DSC-HX100V", "2024"] },
