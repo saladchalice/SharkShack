@@ -1,11 +1,14 @@
 [
-    { "src": "images/art/Leo.jpg", "name": "la pulga", "description":"la pulga", "tags":["csp","digital","portrait", "fanart","2026"] },
+  { "src": "images/art/jess.png", "name": "jess", "description":"a redraw of an old drawing for jess :)", "tags":["csp", "digital", "portrait", "2026"] },
+  { "src": "images/art/v setup.png", "name": "v", "description": "my v from my second playthrough", "tags":["digital", "csp", "fanart", "2026"] },
+  { "src": "images/art/joao.png", "name": "joao pedro", "description": "JP", "tags":["digital", "csp", "fanart", "2026"] },
+  { "src": "images/art/Leo.jpg", "name": "la pulga", "description":"la pulga", "tags":["csp","digital","portrait", "fanart","2026"] },
   { "src": "images/art/karlach.jpeg", "name": "karlach", "description":"my monk queen", "tags":["csp","digital","portrait", "fanart","2026"] },
   { "src": "images/art/varang.jpg", "name": "varang", "description":"tsahik", "tags":["csp","digital","portrait", "fanart","2026"] },
   { "src": "images/art/sonic.jpg", "name": "saturday morning 2010", "description": "reflection on early gen z internet", "tags":["csp", "digital", "2026"] },
   { "src": "images/art/textless.jpg", "name": "shark of wisdom", "description": "a little shark who has wisdom to offer... ask him at your peril", "tags":["krita", "digital", "landscape", "2023"] },
   { "src": "images/art/flats.png", "name": "flats", "description": "a painting i made in 2022 of a photo of salt flats", "tags": ["krita", "digital", "landscape", "2022"] },
-      { "src": "images/art/heights.jpg", "name": "heights", "description":"my favorite piece i've ever made. a study of a landscape in england, plus an awesome krab because why not..", "tags":["csp", "digital","landscape", "2024"] },
+  { "src": "images/art/heights.jpg", "name": "heights", "description":"my favorite piece i've ever made. a study of a landscape in england, plus an awesome krab because why not..", "tags":["csp", "digital","landscape", "2024"] },
   { "src": "images/art/arthur3.jpg", "name": "arthur", "description": "just a painting of arthur morgan", "tags":["krita", "digital","portrait", "fanart", "2022"] },
   { "src": "images/art/portrait2.jpg", "name": "portrait2", "description":"don't have a name for this one, kind of a study of a woman i saw on a fashion instagram that i added some graphics to", "tags":["krita", "digital","portrait", "2023"] },
   { "src": "images/art/roy.jpg", "name": "roy", "description":"was really feeling fullmetal alchemist nostalgia so i drew roy. very proud of this one", "tags":["csp", "digital", "fanart", "portrait", "anime", "2024"] },
@@ -13,12 +16,11 @@
   { "src": "images/art/makima.jpg", "name": "makima", "description":"a fanart of makima... wanted to add OFF sprites to match the themes of... control..", "tags":["csp", "digital", "fanart", "portrait", "2023"] },
   { "src": "images/art/faces poses.png", "name": "dev and jack", "description":"wanted to practice portraits and also some graphic design", "tags":["csp", "digital", "portrait", "fanart", "2023"] },
   { "src": "images/art/portraits.jpg", "name": "portraits", "description":"just some portraits for practice", "tags":["csp", "digital", "portrait","2024"] },
-    { "src": "images/art/tangyuan.jpg", "name": "tangyuan", "description":"evil tangyuan on vacation..", "tags":["csp", "digital", "portrait", "2025"] },
-    { "src": "images/art/lobsteropolis.jpg", "name": "lobsteropolis", "description":"commission for a friend's short film project about california spiny lobsters!", "tags":["canva", "digital", "graphic design", "2025"] },
+  { "src": "images/art/tangyuan.jpg", "name": "tangyuan", "description":"evil tangyuan on vacation..", "tags":["csp", "digital", "portrait", "2025"] },
+  { "src": "images/art/lobsteropolis.jpg", "name": "lobsteropolis", "description":"commission for a friend's short film project about california spiny lobsters!", "tags":["canva", "digital", "graphic design", "2025"] },
   { "src": "images/art/wizard.jpg", "name": "wizard", "description":"sketch for imagination while bored at general store meeting", "tags":["traditional", "sketch", "2024"] },
   { "src": "images/art/poses.jpg", "name": "poses", "description":"studies of poses on pinterest for practice", "tags":["traditional", "sketch", "2024"] },
-    { "src": "images/art/tony.jpg", "name": "tony", "description":"had just watched chungking express", "tags":["krita","digital","portrait","2022"] },
-
+  { "src": "images/art/tony.jpg", "name": "tony", "description":"had just watched chungking express", "tags":["krita","digital","portrait","2022"] },
   { "src": "images/art/sadie.jpg", "name": "sadie" , "description":"rdr2", "tags":["csp", "digital", "portrait", "fanart", "2025"] },
   { "src": "images/art/lake.jpg", "name": "lake", "description": "another one of my favorite pieces i've made, i made this one into a print", "tags":["krita", "landscape", "2022"] },
   { "src": "images/art/icelake.jpg", "name": "ice lake", "description":"irl sketch of a mountain bordering lake louise in banff, canada", "tags":["traditional", "sketch", "2023"] },
@@ -38,12 +40,9 @@
   { "src": "images/art/soldier.jpg", "name": "soldier", "description":"a study of a vietnam war soldier on a nature background", "tags":["traditional", "pencil", "2024"] },
   { "src": "images/art/commodus.jpg", "name": "commodus", "description":"just wanted to draw something after watching gladiator", "tags":["csp", "digital", "portrait", "2024"] },
   { "src": "images/art/kassandra.jpg", "name": "kassandra", "description":"put 80 hours into ac odyssey and absolutely loved it, had to draw kassandra", "tags":["csp", "digital", "portrait", "2024"] },
-  { "src": "images/art/jess.jpg", "name": "jess", "description":"for valentine's day!", "tags":["csp", "digital", "portrait", "2024"] },
   { "src": "images/art/miku.jpg", "name": "miku", "description":"commission for a miku-loving friend", "tags":["csp", "digital", "portrait", "2024"] },
   { "src": "images/art/snake.jpg", "name": "venom" , "description":"boss...", "tags":["csp", "digital", "portrait", "fanart", "2025"] },
   { "src": "images/art/viperbots.png", "name": "viperbots" , "description":"logo for my high school robtics team", "tags":["krita", "digital", "portrait", "logo", "2020"] },
-  { "src": "images/art/clown.png", "name": "pierrot" , "description":"birthday gift for my girlfriend :)", "tags":["csp", "digital", "portrait", "2025"] },
-  { "src": "images/art/paramour.jpg", "name": "paramour", "description": "pencil sketch from imagination while i was bored at the general store one day", "tags":["traditional", "pencil", "2024"] }
-
+  { "src": "images/art/rust.png", "name": "rust", "description": "disco elysium true detective", "tags":["digital", "csp", "fanart", "2026"] }
 
 ]
