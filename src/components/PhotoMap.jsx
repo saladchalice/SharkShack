@@ -11,6 +11,16 @@ import {
 import { getPhotoLocation } from "../utils/photoLocations";
 import "leaflet/dist/leaflet.css";
 
+function escapeHtmlAttribute(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+}
+
 function MapBounds({ positions }) {
   const map = useMap();
 
@@ -68,11 +78,20 @@ function PhotoMarkers({ locations, onPhotoClick }) {
 
   return clusters.map((cluster) => {
     const placeNames = cluster.locations.map(({ label }) => label);
+    const previewImages = cluster.photos
+      .slice(0, 3)
+      .map(({ photo }) => {
+        const src = escapeHtmlAttribute(
+          `${import.meta.env.BASE_URL}${photo.src}`,
+        );
+        return `<img class="photo-map-stack-image" src="${src}" alt="" loading="lazy" decoding="async" />`;
+      })
+      .join("");
     const icon = L.divIcon({
       className: "photo-map-marker-shell",
-      html: `<span class="photo-map-marker">${cluster.photos.length}</span>`,
-      iconSize: [38, 38],
-      iconAnchor: [19, 19],
+      html: `<span class="photo-map-stack${cluster.photos.length === 1 ? " photo-map-stack-single" : ""}" aria-hidden="true">${previewImages}</span>`,
+      iconSize: [62, 54],
+      iconAnchor: [31, 27],
     });
 
     return (
@@ -80,8 +99,8 @@ function PhotoMarkers({ locations, onPhotoClick }) {
         key={placeNames.join("|")}
         position={cluster.position}
         icon={icon}
-        title={`${cluster.photos.length} photos near ${placeNames.join(", ")}`}
-        alt={`${cluster.photos.length} photos at approximate locations`}
+        title={`Photos near ${placeNames.join(", ")}`}
+        alt="Photo previews at approximate locations"
       >
         <Popup className="photo-map-popup">
           <div className="photo-map-popup-heading">
@@ -105,6 +124,8 @@ function PhotoMarkers({ locations, onPhotoClick }) {
                 <img
                   src={`${import.meta.env.BASE_URL}${photo.src}`}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span>
                   {placeNames.length > 1 && `${locationLabel} · `}

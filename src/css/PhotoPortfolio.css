@@ -17,11 +17,9 @@
 
 .photo-view-switch {
   display: inline-flex;
-  padding: 4px;
-  gap: 3px;
-  border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 5%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 2px;
+  background: transparent;
 }
 
 .photo-experience button {
@@ -44,27 +42,34 @@
 }
 
 .photo-view-switch button {
-  min-height: 36px;
-  padding: 0 15px;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  min-height: 34px;
+  padding: 0 11px;
+  border-right: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0;
+  font-size: 0.8rem;
+}
+
+.photo-view-switch button:last-child {
+  border-right: 0;
 }
 
 .photo-filter-toggle {
-  min-height: 40px;
-  padding: 0 13px;
+  min-height: 36px;
+  padding: 0 11px;
   border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 8px;
+  border-radius: 2px;
   color: #f5f5f5;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .photo-clear-filters {
-  min-height: 39px;
+  min-height: 34px;
   padding: 0 4px;
   white-space: nowrap;
   color: rgb(255 255 255 / 58%);
   font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .photo-view-switch button:hover,
@@ -75,7 +80,7 @@
 
 .photo-view-switch button.selected {
   color: #111;
-  background: #f5f5f5;
+  background: #dedede;
 }
 
 .photo-result-count {
@@ -87,30 +92,31 @@
 
 .photo-filter-toggle:hover,
 .photo-filter-toggle.open {
-  border-color: rgb(255 255 255 / 42%);
-  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 38%);
+  background: rgb(255 255 255 / 6%);
 }
 
 .photo-filter-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
+  min-width: 18px;
   height: 18px;
-  border-radius: 50%;
-  color: #111;
-  background: #f5f5f5;
+  padding: 0 3px;
+  border: 1px solid rgb(255 255 255 / 38%);
+  border-radius: 2px;
+  color: #f5f5f5;
+  background: transparent;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .photo-filter-panel {
   margin-bottom: 22px;
-  padding: 20px 22px 22px;
-  border: 1px solid rgb(255 255 255 / 14%);
-  border-radius: 12px;
-  background: rgb(17 17 17 / 88%);
-  box-shadow: 0 18px 50px rgb(0 0 0 / 22%);
+  padding: 18px 20px 20px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 2px;
+  background: #090909;
 }
 
 .photo-filter-heading {
@@ -124,8 +130,10 @@
 .photo-filter-heading h3 {
   margin: 0 0 4px;
   color: #fff;
-  font-size: 0.96rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
 }
 
 .photo-map-popup-heading strong {
@@ -142,12 +150,13 @@
 .photo-filter-close {
   width: 30px;
   height: 30px;
-  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 2px;
 }
 
 .photo-filter-close:hover {
   color: #fff;
-  background: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 7%);
 }
 
 .photo-filter-fields {
@@ -171,7 +180,9 @@
   margin-bottom: 14px;
   padding: 0;
   color: rgb(255 255 255 / 70%);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
 }
 
 .photo-year-filter legend strong {
@@ -183,17 +194,17 @@
 .photo-year-slider {
   position: relative;
   height: 36px;
-  margin: 0 4px;
+  margin: 0;
 }
 
 .photo-year-track,
 .photo-year-track::before {
   position: absolute;
-  top: 10px;
-  right: 0;
-  left: 0;
+  top: 10.5px;
+  right: 7px;
+  left: 7px;
   height: 3px;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .photo-year-track {
@@ -231,26 +242,26 @@
 }
 
 .photo-year-slider input[type="range"]::-webkit-slider-thumb {
-  width: 15px;
-  height: 15px;
-  margin-top: -6px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
   appearance: none;
   pointer-events: auto;
-  border: 2px solid #111;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 70%);
+  border: 1px solid #111;
+  border-radius: 1px;
+  background: #eee;
   cursor: grab;
 }
 
 .photo-year-slider input[type="range"]::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
   pointer-events: auto;
-  border: 2px solid #111;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 70%);
+  border: 1px solid #111;
+  border-radius: 1px;
+  background: #eee;
   cursor: grab;
 }
 
@@ -267,7 +278,7 @@
   left: 0;
   display: flex;
   justify-content: space-between;
-  color: rgb(255 255 255 / 48%);
+  color: rgb(255 255 255 / 52%);
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
 }
@@ -287,10 +298,10 @@
 
 .photo-select-filter select {
   width: 100%;
-  min-height: 39px;
+  min-height: 36px;
   padding: 0 34px 0 11px;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 7px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 2px;
   color: #f5f5f5;
   background: #1b1b1b;
   font: inherit;
@@ -356,26 +367,54 @@
   background: transparent;
 }
 
-.photo-map-marker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 2px solid rgb(255 255 255 / 94%);
-  border-radius: 50%;
-  color: #111;
-  background: #f5f5f5;
-  box-shadow: 0 3px 12px rgb(0 0 0 / 38%);
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  transition: transform 150ms ease, background 150ms ease;
+.photo-map-stack {
+  position: relative;
+  display: block;
+  width: 62px;
+  height: 54px;
 }
 
-.leaflet-marker-icon:hover .photo-map-marker {
-  transform: scale(1.12);
+.photo-map-stack-image {
+  position: absolute;
+  top: 8px;
+  left: 2px;
+  width: 34px;
+  height: 42px;
+  border: 2px solid #fff;
+  border-radius: 3px;
   background: #fff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 38%);
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.photo-map-stack-image:nth-child(1) {
+  z-index: 1;
+  transform: rotate(-13deg);
+}
+
+.photo-map-stack-image:nth-child(2) {
+  top: 4px;
+  left: 14px;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+
+.photo-map-stack-image:nth-child(3) {
+  top: 8px;
+  left: 27px;
+  z-index: 3;
+  transform: rotate(13deg);
+}
+
+.photo-map-stack-single .photo-map-stack-image {
+  top: 6px;
+  left: 14px;
+  transform: rotate(-3deg);
+}
+
+.leaflet-marker-icon:hover .photo-map-stack-image:last-child {
+  filter: brightness(1.08);
 }
 
 .photo-map-popup .leaflet-popup-content-wrapper {
@@ -489,8 +528,7 @@
 @media (prefers-reduced-motion: reduce) {
   .photo-view-switch button,
   .photo-filter-toggle,
-  .photo-clear-filters,
-  .photo-map-marker {
+  .photo-clear-filters {
     transition: none;
   }
 }

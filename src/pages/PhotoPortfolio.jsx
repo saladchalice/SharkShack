@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Camera, Grid2X2, Map as MapIcon, SlidersHorizontal, X } from "lucide-react";
+import { Camera, X } from "lucide-react";
 import ArtCard from "../components/ArtCard";
 import PhotoViewer from "../components/PhotoViewer";
 import {
@@ -149,7 +149,6 @@ function PhotoPortfolio() {
                 aria-pressed={view === "grid"}
                 onClick={() => setView("grid")}
               >
-                <Grid2X2 size={16} aria-hidden="true" />
                 Grid
               </button>
               <button
@@ -158,7 +157,6 @@ function PhotoPortfolio() {
                 aria-pressed={view === "map"}
                 onClick={() => setView("map")}
               >
-                <MapIcon size={16} aria-hidden="true" />
                 Map
               </button>
             </div>
@@ -178,7 +176,6 @@ function PhotoPortfolio() {
               aria-controls="photo-filter-panel"
               onClick={() => setFiltersOpen((open) => !open)}
             >
-              <SlidersHorizontal size={16} aria-hidden="true" />
               Filters
               {activeFilterCount > 0 && (
                 <span className="photo-filter-count">{activeFilterCount}</span>
@@ -190,8 +187,7 @@ function PhotoPortfolio() {
             <div className="photo-filter-panel" id="photo-filter-panel">
               <div className="photo-filter-heading">
                 <div>
-                  <h3>Refine photos</h3>
-                  <p>Filter by year, place, or camera.</p>
+                  <h3>Filter photos</h3>
                 </div>
                 <button
                   type="button"

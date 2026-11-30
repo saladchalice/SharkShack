@@ -183,28 +183,16 @@ function Home() {
 
 
         {/* Main page spin grid */}
-        <section id="main-spin-section">
-          <section id = "main-page-spin-grid">
-              <div className="intro-container">
-              <section className="text">
+        <section id="main-spin-section" aria-label="What is this place">
+          <div id="main-page-spin-grid">
+            <div className="intro-container">
+              <div className="text home-intro-text">
                 <p className="animate-lnos-text">
-                  <span id="emphasis">hey there, visitor! </span>
-                  i made this site to be a centralized location where i can show
-                  off all of my work, ranging from my{" "}
+                  <span id="emphasis">hi -- </span>
+                  on this site you will be able to view my personal projects, ranging from my{" "}
                   <span style={{ color: "#cea535" }}>data science projects</span>{" "}
                   to my <span style={{ color: "#d11313" }}>photography</span> to
-                  my <span style={{ color: "#0279BB" }}>art</span>!
-                </p>
-                <p>
-
-                </p>
-                <p className="animate-lnos-text-2">
-                  and... that's pretty much it, i guess! the site is a work in
-                  progress and i'm adding new elements every day! i would
-                  recommend clicking through my art and exploring a few of my web
-                  projects on my projects page! besides that, you're free to just
-                  scroll and watch my little starfish cat rotate in the bottom
-                  corner :D
+                  my <span style={{ color: "#0279BB" }}>art</span>! the site is a work in progress, so make sure to check in every once in a while to see the latest updates!
                 </p>
                 <div id="gifs2click">
                   <a
@@ -222,6 +210,7 @@ function Home() {
                   </a>
                   <model-viewer
                     src={`${import.meta.env.BASE_URL}images/assets/dile.glb`}
+                    alt="Interactive 3D model"
                     camera-controls
                     auto-rotate
                     loading="lazy"
@@ -230,30 +219,30 @@ function Home() {
                     id='dile'
                   />
                   <img src={`${import.meta.env.BASE_URL}images/assets/dithercat.gif`}
-                    alt="postit"
+                    alt="Animated cat illustration"
                     id="dithercat"
                     loading="lazy"
                     decoding="async"
                   />
                   <img src={`${import.meta.env.BASE_URL}images/assets/chels.gif`}
-                    alt="postit"
+                    alt="Animated character illustration"
                     id="chels"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
-              </section>
+              </div>
             </div>
 
-            <img
-              src={`${import.meta.env.BASE_URL}images/spiral.svg`}
-              alt="bgspinner"
-              id="bgspinner"
-              loading="lazy"
-              decoding="async"
-            />
-
-            <div id="tangyuan-wrapper">
+            <div id="tangyuan-wrapper" className="home-cat-collage">
+              <img
+                src={`${import.meta.env.BASE_URL}images/spiral.svg`}
+                alt=""
+                id="bgspinner"
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
               <img
                 src={`${import.meta.env.BASE_URL}images/tangyuan.png`}
                 alt="tangyuan"
@@ -269,10 +258,7 @@ function Home() {
                 decoding="async"
               />
             </div>
-
-            
-          </section>
-          
+          </div>
         </section>
 
         {/* About Section */}
@@ -295,7 +281,6 @@ function Home() {
                   <span id="emphasis">hi, i'm eddie!</span> i'm a data scientist
                   and artist based out of san diego, california.
                 </p>
-                <p></p>
                 <p className="animate-about-2">
                   i have experience building automated data pipelines and
                   analyzing complex datasets. when i'm not working with data, i
