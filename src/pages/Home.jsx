@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
+import garlicStill from "../../images/assets/garlic/still.png";
+import garlicScream from "../../images/assets/garlic/scream.png";
 
 function Home() {
   useEffect(() => {
@@ -244,14 +246,14 @@ function Home() {
                 decoding="async"
               />
               <img
-                src={`${import.meta.env.BASE_URL}images/assets/garlic/still.png`}
+                src={garlicStill}
                 alt="garlic"
                 id="garlic"
                 loading="lazy"
                 decoding="async"
               />
               <img
-                src={`${import.meta.env.BASE_URL}images/assets/garlic/scream.png`}
+                src={garlicScream}
                 alt=""
                 id="garlic-scream"
                 aria-hidden="true"
