@@ -1194,6 +1194,28 @@ img.scroll-widget {
     transition: transform 0.3s ease;
 }
 
+#garlic {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 1;
+    pointer-events: none;
+}
+
+#garlic-scream {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    pointer-events: none;
+}
+
 #tangyuan-wrapper {
     grid-row: 1;
     grid-column: 2;
@@ -1203,13 +1225,20 @@ img.scroll-widget {
     aspect-ratio: 1;
     position: relative;
     place-self: center;
-    animation: float 2s ease-in-out infinite;
     z-index: 2;
 }
 
 #tangyuan:hover,
 #welcome:hover {
     transform: scale(1.1) translateY(-10px);
+}
+
+#tangyuan-wrapper:hover #garlic {
+    opacity: 0;
+}
+
+#tangyuan-wrapper:hover #garlic-scream {
+    opacity: 1;
 }
 
 #tangyuan-wrapper:hover #whatareyoulookingat {

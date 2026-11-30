@@ -244,17 +244,18 @@ function Home() {
                 decoding="async"
               />
               <img
-                src={`${import.meta.env.BASE_URL}images/tangyuan.png`}
-                alt="tangyuan"
-                id="tangyuan"
+                src={`${import.meta.env.BASE_URL}images/assets/garlic/still.png`}
+                alt="garlic"
+                id="garlic"
                 loading="lazy"
                 decoding="async"
               />
               <img
-                src={`${import.meta.env.BASE_URL}images/what are you looking at.png`}
-                alt="whatareyoulookingat"
-                id="whatareyoulookingat"
-                loading="lazy"
+                src={`${import.meta.env.BASE_URL}images/assets/garlic/scream.png`}
+                alt=""
+                id="garlic-scream"
+                aria-hidden="true"
+                loading="eager"
                 decoding="async"
               />
             </div>
