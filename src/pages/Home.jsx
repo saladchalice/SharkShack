@@ -336,7 +336,7 @@ function Home() {
 
             <div id="photo-wrapper">
               <img
-                src={`${import.meta.env.BASE_URL}images/photo.png`}
+                src={`${import.meta.env.BASE_URL}images/assets/me.jpg`}
                 alt="me"
                 id="me"
                 loading="lazy"
