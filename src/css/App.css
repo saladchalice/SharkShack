@@ -532,34 +532,63 @@ section#socials a:hover img {
 
 
 #intro-container {
-    min-height: 200px;
-    padding: 2%;
+    min-height: 0;
+    padding: clamp(18px, 3vw, 34px);
     width: 100%;
-    max-width: 90%;
+    max-width: none;
     margin: 0 auto;
     box-sizing: border-box;
     background-color: #000000c2;
-    opacity:1;
-    border-radius: 5%;;
+    opacity: 1;
+    border-radius: 2px;
     border: 1px dotted white;
-    z-index:1;
+    z-index: 1;
+}
+
+#intro-container .text {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+}
+
+#intro-container .text > p {
+    margin: 0;
+}
+
+#intro-container #socials {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px 0 0;
+}
+
+#intro-container #socials img {
+    margin: 0;
 }
 
 section#photo {
-    display: flex;
-    justify-content: center; 
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 32vw, 360px);
+    grid-template-areas: "copy portrait";
     align-items: center;
-    gap: 40px; 
-    text-align: center;
-    padding-top: 0;
+    gap: clamp(24px, 4vw, 56px);
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    text-align: left;
+    padding: clamp(20px, 3vw, 36px) 0;
+}
+
+section#photo #intro-container {
+    grid-area: copy;
 }
 
 #photo-wrapper {
     position: relative;
-    width: clamp(180px, 30vw, 500px);
-    aspect-ratio: 1/1;
-    padding-left:10%;
-
+    grid-area: portrait;
+    justify-self: center;
+    width: clamp(180px, 26vw, 360px);
+    max-width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
 }
 
 
@@ -577,19 +606,21 @@ section#photo {
 
 #photoframe {
     position: absolute;
-    top: -20%;
-    left: -20%;
+    top: 50%;
+    left: 50%;
     width: 140%;
     height: 140%;
+    max-width: none;
     object-fit: contain;
     pointer-events: none;
     z-index: 1;
-
+    transform: translate(-50%, -50%);
+    transform-origin: center;
     transition: transform 1.3s cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
 #photo-wrapper:hover #photoframe {
-    transform: rotate(320deg) scale(1.13);
+    transform: translate(-50%, -50%) rotate(320deg) scale(1.13);
 }
 
 
@@ -1023,8 +1054,10 @@ img.scroll-widget {
 }
 
 #what-handwritten {
-    height: clamp(70px, 13vh, 220px);
+    height: clamp(70px, 10vh, 140px);
     width: auto;
+    max-width: min(85%, 520px);
+    object-fit: contain;
     z-index: 2;
 }
 
@@ -1109,10 +1142,7 @@ img.scroll-widget {
     text-align: left;
 }
 
-.home-intro-text > p {
-    margin: 0 auto;
-    text-align: left;
-}
+
 
 .website-block#lnos, 
 #welcome {
@@ -1464,6 +1494,25 @@ button:focus-visible {
     #tangyuan-wrapper:hover #whatareyoulookingat {
         transform: translate(-50%, -56%) scale(0.88);
     }
+
+    section#photo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "portrait"
+            "copy";
+        gap: clamp(26px, 5vw, 40px);
+        padding: clamp(20px, 4vw, 32px) 0;
+    }
+
+    #photo-wrapper {
+        width: clamp(180px, 42vw, 280px);
+    }
+
+    section#photo #intro-container {
+        width: min(100%, 680px);
+        margin-inline: auto;
+        padding: clamp(18px, 4vw, 28px);
+    }
 }
 
 /* ==================== MOBILE (small screens) ==================== */
@@ -1487,11 +1536,15 @@ button:focus-visible {
         background-clip: text;
     }
 
-    #what-handwritten,
     #about-handwritten {
         height: auto;
         max-width: min(85%, 520px);
         transform: none !important;
+    }
+
+    #what-handwritten {
+        height: clamp(70px, 10vh, 140px);
+        max-width: min(85%, 520px);
     }
 
     img {
@@ -1500,30 +1553,11 @@ button:focus-visible {
         display: block;
     }
 
-    #intro-container {
-        width: auto;
-        max-width: none;
-        min-width: 0;
-        padding: 8px;
-        border-radius: 2px;
-    }
-
-    section#photo {
-        gap: 8px;
-        align-items: center;
-    }
-
-    #photo-wrapper {
-        flex: 0 0 clamp(80px, 24vw, 140px);
-        width: clamp(80px, 24vw, 140px);
-        padding-left: 0;
-    }
-
     p.animate-about,
     p.animate-about-2 {
-        padding: 8px;
+        padding: 0;
         font-size: clamp(14px, 3.8vw, 16px);
-        line-height: 1.5;
+        line-height: 1.6;
     }
 
     .scroll-arrow {

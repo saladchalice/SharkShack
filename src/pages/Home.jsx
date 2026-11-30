@@ -341,7 +341,8 @@ function Home() {
               />
               <img
                 src={`${import.meta.env.BASE_URL}images/assets/frame.png`}
-                alt="frame"
+                alt=""
+                aria-hidden="true"
                 id="photoframe"
                 loading="lazy"
                 decoding="async"
