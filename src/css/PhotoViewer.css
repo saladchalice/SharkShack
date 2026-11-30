@@ -1,100 +1,95 @@
 .photo-viewer-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgb(0 0 0 / 85%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  inset: 0;
   z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 85%);
 }
 
 .photo-viewer-content {
-  position: relative;
   display: flex;
   align-items: center;
-  max-width: 90%;
-  max-height: 80%;
+  gap: clamp(8px, 2vw, 20px);
+  width: min(90vw, 1200px);
+  max-width: 90vw;
+  max-height: 84dvh;
 }
 
 .photo-viewer-image {
-  max-width: 80vw;
-  max-height: 80vh;
+  flex: 0 1 65%;
+  max-width: 65%;
+  max-height: 80dvh;
   object-fit: contain;
 }
 
-
-.close-btn {
-  position: absolute;
-  top: -40px;
-  right: -10px;
-  font-size: 2rem;
-  background: none;
-  border: none;
+.photo-viewer-description {
+  flex: 1 1 30%;
+  min-width: 0;
+  max-width: 30%;
+  max-height: 80dvh;
+  overflow-y: auto;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 70%);
   color: white;
-  cursor: pointer;
+  font-family: Syne, sans-serif;
 }
 
-.nav-btn {
-  background: none;
-  border: none;
-  font-size: 3rem;
-  color: white;
-  cursor: pointer;
-  user-select: none;
+.photo-viewer-description h3 {
+  margin: 0 0 10px;
+  font-family: Inter, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.nav-btn.prev {
-  margin-right: 20px;
-}
-
-.nav-btn.next {
-  margin-left: 20px;
+.photo-viewer-description p {
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .photo-viewer-caption {
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
-  background: rgb(0 0 0 / 80%); /* sleek black overlay */
-  color: white;
-  width: 100%; /* spans the entire photo */
-  padding: 10px 15px;
-  box-sizing: border-box;
-  font-family: Syne, sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  padding: 10px 15px;
+  transform: translateX(-50%);
+  background: rgb(0 0 0 / 80%);
+  color: white;
+  font-family: Syne, sans-serif;
 }
 
 .photo-viewer-caption h2 {
   margin: 0;
+  font-family: Inter, sans-serif;
   font-size: 1rem;
   font-weight: 600;
   text-align: center;
-  font-family: Inter, sans-serif;
 }
 
 .photo-viewer-tags {
-  margin-top: 6px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
   justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .photo-viewer-tags .tag {
-  background: rgb(255 255 255 / 15%);
+  padding: 3px 10px;
   border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 20px;
-  padding: 3px 10px;
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 400;
-  color: #fff;
-  white-space: nowrap;
+  white-space: normal;
   transition: background 0.2s ease;
 }
 
@@ -105,97 +100,117 @@
 .photo-viewer-nav {
   position: absolute;
   top: 50%;
-  left: 0;
   right: 0;
+  left: 0;
   display: flex;
   justify-content: space-between;
   transform: translateY(-50%);
-  pointer-events: none; /* prevent container blocking clicks */
+  pointer-events: none;
 }
 
 .photo-viewer-nav button {
+  margin: 0 clamp(8px, 2vw, 20px);
+  padding: clamp(8px, 1.5vw, 12px) clamp(10px, 2vw, 18px);
+  border: 0;
   background: rgb(0 0 0 / 60%);
-  border: none;
   color: white;
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
   font-weight: bold;
-  padding: 12px 18px;
-  margin: 0 20px;
   cursor: pointer;
-  pointer-events: auto; 
+  pointer-events: auto;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .photo-viewer-nav button:hover {
-  background: none;
   transform: scale(1.1);
+  background: none;
 }
 
 .close-btn {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  display: flex;              
-  align-items: center;       
-  justify-content: center;    
-  width: 45px;              
-  height: 45px;
-  background: rgb(0 0 0 / 60%);
-  border: none;
-  color: white;
-  font-size: 1.8rem;          
-  font-weight: bold;
-  border-radius: 50%;
-  cursor: pointer;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
   z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 60%);
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
-  line-height: 1;            
-  padding: 0;                  /* Let flex centering do the work */
 }
 
 .close-btn:hover {
-  background: rgb(255 255 255 / 20%);
   transform: scale(1.1);
+  background: rgb(255 255 255 / 20%);
 }
 
-.photo-viewer-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  max-width: 90%;
-  max-height: 80%;
+@media (width <= 600px) {
+  .photo-viewer-content {
+    gap: 2vw;
+    width: 92vw;
+    max-width: 92vw;
+    max-height: 76dvh;
+  }
+
+  .photo-viewer-image {
+    flex-basis: 58vw;
+    max-width: 58vw;
+    max-height: 72dvh;
+  }
+
+  .photo-viewer-description {
+    flex-basis: 32vw;
+    max-width: 32vw;
+    max-height: 72dvh;
+    padding: clamp(5px, 1.8vw, 10px);
+    border-radius: 6px;
+  }
+
+  .photo-viewer-description h3 {
+    margin-bottom: 5px;
+    font-size: clamp(0.7rem, 3vw, 1rem);
+  }
+
+  .photo-viewer-description p {
+    margin-bottom: 8px;
+    font-size: clamp(0.65rem, 2.6vw, 0.85rem);
+    line-height: 1.3;
+  }
+
+  .photo-viewer-tags {
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  .photo-viewer-tags .tag {
+    padding: 2px 5px;
+    font-size: clamp(0.55rem, 2.2vw, 0.7rem);
+  }
+
+  .photo-viewer-nav button {
+    margin-inline: 5px;
+    padding: 8px;
+  }
+
+  .close-btn {
+    width: 40px;
+    height: 40px;
+  }
 }
 
-.photo-viewer-image {
-  max-width: 65%; /* leave room for description */
-  max-height: 80vh;
-  object-fit: contain;
-  flex-shrink: 0;
+@media (prefers-reduced-motion: reduce) {
+  .photo-viewer-nav button,
+  .close-btn,
+  .photo-viewer-tags .tag {
+    transition: none;
+  }
 }
-
-.photo-viewer-description {
-  flex: 1;
-  max-width: 30%;
-  background: rgb(0 0 0 / 70%);
-  padding: 15px;
-  border-radius: 12px;
-  color: white;
-  font-family: Syne, sans-serif;
-  overflow-y: auto;
-  max-height: 80vh;
-}
-
-.photo-viewer-description h3 {
-  margin: 0 0 10px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  font-family: Inter, sans-serif;
-}
-
-.photo-viewer-description p {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  margin-bottom: 15px;
-
-}
-

@@ -1,88 +1,34 @@
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import '@google/model-viewer';
-
-// Ensure mobile viewport meta is present and correct at runtime.
-// This helps single-page apps where index.html might miss or alter the viewport tag.
-const ensureViewportMeta = () => {
-  try {
-    const desired = "width=device-width, initial-scale=1, viewport-fit=cover";
-    let meta = document.querySelector('meta[name="viewport"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.name = 'viewport';
-      meta.content = desired;
-      document.head.appendChild(meta);
-      return;
-    }
-
-    // Update only when it's different to avoid stomping other app logic
-    if (meta.content !== desired) meta.content = desired;
-  } catch (e) {
-    // running in non-browser environment (SSR) — ignore
-  }
-};
 
 function Home() {
   useEffect(() => {
-    ensureViewportMeta();
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.refresh();
+    const model = document.querySelector("#dile");
+    if (!model) return undefined;
 
-    // ========================== Fade in the scroll arrow ==============================
-    gsap.fromTo(
-      "#scrollArrow",
-      { opacity: 0, y: -20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: "#main",
-          start: "top top",
-          scroller: window,
-        },
-      }
-    );
-  }, []);
-
-  // =========================== About Scroller ================================= //
-  useEffect(() => {
-    const aboutOption = document.querySelector(".scroll-to-intro");
-    const introContainer = document.getElementById("intro-container");
-    if (aboutOption && introContainer) {
-      aboutOption.addEventListener("click", (event) => {
-        event.preventDefault();
-        introContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.scrollBy(0, -80); // Adjust for fixed header if needed
+    const loadModelViewer = () => {
+      import("@google/model-viewer").catch((error) => {
+        console.error("Could not load the 3D model viewer:", error);
       });
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      loadModelViewer();
+      return undefined;
     }
-    return () => {
-      if (aboutOption) aboutOption.removeEventListener("click", () => {});
-    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          loadModelViewer();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(model);
+    return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-  const scrollArrow = document.getElementById("scrollArrow");
-  const targetElement = document.getElementById("main-page-container");
-
-  if (scrollArrow && targetElement) {
-    const handleScroll = (event) => {
-      event.preventDefault();
-      targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.scrollBy(0, -80); // Adjust if you have a fixed header
-    };
-
-    scrollArrow.addEventListener("click", handleScroll);
-
-    return () => {
-      scrollArrow.removeEventListener("click", handleScroll);
-    };
-  }
-}, []);
 
   // ========================== Animation for Text =================================
   useEffect(() => {
@@ -154,7 +100,17 @@ function Home() {
             </a>
           </div>
           <div className="option option-west">
-            <a href="#about" className="scroll-to-intro">
+            <a
+              href="#intro-container"
+              className="scroll-to-intro"
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById("intro-container")?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }}
+            >
               <img
                 src={`${import.meta.env.BASE_URL}images/krab.png`}
                 alt="ABOUT"
@@ -165,7 +121,26 @@ function Home() {
         </div>
 
         {/* Scroll Arrow */}
-        <div className="scroll-arrow" id="scrollArrow">
+        <div
+          className="scroll-arrow"
+          id="scrollArrow"
+          role="button"
+          tabIndex={0}
+          aria-label="Scroll to introduction"
+          onClick={() => document.querySelector("#main-page-container")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          })}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              document.querySelector("#main-page-container")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }}
+        >
           <svg
             width="50"
             height="50"
@@ -184,17 +159,13 @@ function Home() {
 
       {/* Black space section */}
       <div className="black-space" id="black-space">
-        <img
-          src={`${import.meta.env.BASE_URL}images/cathedral.png`}
-          alt="halftone gradient"
-          className="halftone-gradient"
-        />
-
         {/* cliffs */}
         <img
           src={`${import.meta.env.BASE_URL}images/assets/stipple_cliffs.png`}
           alt="cliffs"
           id="cliffs"
+          loading="lazy"
+          decoding="async"
         />
 
         {/* What Page */}
@@ -204,6 +175,8 @@ function Home() {
             src={`${import.meta.env.BASE_URL}images/whatisthisplace.png`}
             id="what-handwritten"
             alt="what is this place"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -243,12 +216,15 @@ function Home() {
                       src={`${import.meta.env.BASE_URL}images/assets/postit.png`}
                       alt="postit"
                       id="postit"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </a>
                   <model-viewer
                     src={`${import.meta.env.BASE_URL}images/assets/dile.glb`}
                     camera-controls
                     auto-rotate
+                    loading="lazy"
                     shadow-intensity="1"
                     camera-orbit="0deg 75deg 2m"
                     id='dile'
@@ -256,10 +232,14 @@ function Home() {
                   <img src={`${import.meta.env.BASE_URL}images/assets/dithercat.gif`}
                     alt="postit"
                     id="dithercat"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <img src={`${import.meta.env.BASE_URL}images/assets/chels.gif`}
                     alt="postit"
                     id="chels"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </section>
@@ -269,6 +249,8 @@ function Home() {
               src={`${import.meta.env.BASE_URL}images/spiral.svg`}
               alt="bgspinner"
               id="bgspinner"
+              loading="lazy"
+              decoding="async"
             />
 
             <div id="tangyuan-wrapper">
@@ -276,11 +258,15 @@ function Home() {
                 src={`${import.meta.env.BASE_URL}images/tangyuan.png`}
                 alt="tangyuan"
                 id="tangyuan"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 src={`${import.meta.env.BASE_URL}images/what are you looking at.png`}
                 alt="whatareyoulookingat"
                 id="whatareyoulookingat"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -296,6 +282,8 @@ function Home() {
             src={`${import.meta.env.BASE_URL}images/aboutme.png`}
             id="about-handwritten"
             alt="about me"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -327,6 +315,8 @@ function Home() {
                   <img
                     src={`${import.meta.env.BASE_URL}images/linkedin-logo.png`}
                     alt="LinkedIn"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </a>
                 <a
@@ -337,6 +327,8 @@ function Home() {
                   <img
                     src={`${import.meta.env.BASE_URL}images/git.png`}
                     alt="github"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </a>
                 <a
@@ -347,6 +339,8 @@ function Home() {
                   <img
                     src={`${import.meta.env.BASE_URL}images/spotify.png`}
                     alt="spotify"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </a>
               </section>
@@ -357,11 +351,15 @@ function Home() {
                 src={`${import.meta.env.BASE_URL}images/photo.png`}
                 alt="me"
                 id="me"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 src={`${import.meta.env.BASE_URL}images/assets/frame.png`}
                 alt="frame"
                 id="photoframe"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </section>

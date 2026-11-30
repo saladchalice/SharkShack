@@ -1,15 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function ProjectCard({ project, index }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(true);
-    }, index * 150); // stagger by 150ms per card
-
-    return () => clearTimeout(timer);
-  }, [index]);
+  const [visible, setVisible] = useState(!project.image);
 
   return (
     <article className={`article-fade ${visible ? "visible" : "hidden"}`}>
@@ -24,6 +16,11 @@ export default function ProjectCard({ project, index }) {
           src={project.image}
           alt={project.title}
           className="article-image"
+          loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority={index === 0 ? "high" : "auto"}
+          onLoad={() => setVisible(true)}
+          onError={() => setVisible(true)}
         />
         <div className="project-description">
           <p>{project.description || "No description available."}</p>

@@ -1,15 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function ArtCard({ project, index, onClick }) {
   const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(true);
-    }, index * 10); // stagger by 150ms per card
-
-    return () => clearTimeout(timer);
-  }, [index]);
 
   return (
     <div
@@ -20,6 +12,11 @@ export default function ArtCard({ project, index, onClick }) {
       <img
         src={project.src}
         alt={project.name}
+        loading={index < 4 ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={index === 0 ? "high" : "auto"}
+        onLoad={() => setVisible(true)}
+        onError={() => setVisible(true)}
         style={{ width: "100%", height: "auto", objectFit: "cover" }}
       />
     </div>

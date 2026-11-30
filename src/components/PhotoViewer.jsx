@@ -14,12 +14,13 @@ export default function PhotoViewer({ photos, initialIndex, onClose }) {
       if (e.key === "Escape") onClose();
     };
 
+    const previousOverflow = document.body.style.overflow;
     window.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
 
     return () => {
       window.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
 
@@ -44,7 +45,12 @@ export default function PhotoViewer({ photos, initialIndex, onClose }) {
         }
       }}
     >
-      <button className="close-btn" onClick={onClose}>
+      <button
+        className="close-btn"
+        type="button"
+        aria-label="Close photo viewer"
+        onClick={onClose}
+      >
         <svg viewBox="0 0 24 24" width="18" height="18">
           <line
             x1="6"
@@ -86,8 +92,22 @@ export default function PhotoViewer({ photos, initialIndex, onClose }) {
       </div>
 
       <div className="photo-viewer-nav">
-        <button className="prev-btn" onClick={prevPhoto}>‹</button>
-        <button className="next-btn" onClick={nextPhoto}>›</button>
+        <button
+          className="prev-btn"
+          type="button"
+          aria-label="Previous photo"
+          onClick={prevPhoto}
+        >
+          ‹
+        </button>
+        <button
+          className="next-btn"
+          type="button"
+          aria-label="Next photo"
+          onClick={nextPhoto}
+        >
+          ›
+        </button>
       </div>
     </div>
   );

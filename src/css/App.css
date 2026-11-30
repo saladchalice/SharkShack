@@ -1,21 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-
 /* ==================== RESET & BASE STYLES ==================== */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-}
-
-/* * {
-  outline: 1px solid red;
-} */
-
-
-*,
-*::before,
-*::after {
     box-sizing: border-box;
 }
 
@@ -24,12 +10,15 @@ body, html {
     padding: 0;
     width: 100%;
     height: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
+    min-width: 0;
+    overflow: hidden;
     background-color: black; 
 }
 
-html {
+#root {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
     overflow: hidden;
 }
 
@@ -79,17 +68,26 @@ span #emphasis {
 .background-container,
 .website-block {
     width: 100%;
+    min-width: 0;
     overflow: hidden;
     user-select: none;
 }
 
 .main-page {
-    width: 100%;          /* full width */
-    height: 100vh;     /* at least full viewport */
-    overflow: hidden auto;    /* prevent horizontal scroll */      /* enable vertical scroll */
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-width: 0;
+    overflow: hidden auto;
     position: relative;
     user-select: none;
+    scrollbar-width: none;
+    overscroll-behavior-y: contain;
+}
 
+.main-page::-webkit-scrollbar,
+.alt-page .background-container::-webkit-scrollbar {
+    display: none;
 }
 
 
@@ -100,8 +98,9 @@ span #emphasis {
         linear-gradient(to bottom, rgb(0 0 0 / 30%), rgb(0 0 0 / 0%)),
         url('/images/background.jpg');
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -113,7 +112,8 @@ span #emphasis {
 .main-page .black-space {
     background: linear-gradient(180deg, #000 60%, #020711 100%);
     min-height: 100vh;
-    width: 100vw;
+    min-height: 100dvh;
+    width: 100%;
     overflow: hidden;
     padding-left: 15%;
     padding-right: 15%;
@@ -130,7 +130,6 @@ span #emphasis {
     font-family: Syne, sans-serif;
     background-color: transparent;
     overflow: hidden;
-    will-change: transform;
     transition: opacity 1s, filter 1s, transform 1s;
     color: white;
 }
@@ -139,16 +138,18 @@ span #emphasis {
 .alt-page .background-container {
     background: linear-gradient(180deg, #000 60%, #020711 100%);
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
+    min-width: 0;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     margin-bottom: 0;
     border: none;
-    padding-left: 5em;
-    padding-right: 5em;
-    overflow: auto;
+    padding-inline: clamp(16px, 7.4vw, 80px);
+    overflow: hidden auto;
+    scrollbar-width: none;
 }
 
 #projects.background-container {
@@ -159,13 +160,14 @@ span #emphasis {
 
 
 #blog.background-container{
-    width:80vw;
+    width:100%;
 }
 
 .alt-page .black-space {
     background-color: #000;
-    width: 100vw;
+    width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: auto;
 }
 
@@ -176,29 +178,15 @@ span #emphasis {
     top: 0;
     left: 0;
     width: 100%;
-
     height: clamp(50px, 8vw, 60px);
-
+    padding-inline: clamp(12px, 3vw, 36px);
+    gap: clamp(10px, 2vw, 24px);
     background: rgb(17 17 17 / 100%);
-    backdrop-filter: blur(10px);
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     z-index: 1000;
     border-bottom: 1px solid rgb(255 255 255 / 20%);
-}
-
-#topbar .container {
-    width: clamp(70%, 92vw, 80%);
-    max-width: 1400px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 0 clamp(10px, 3vw, 30px);
 }
 
 #topbar a {
@@ -206,49 +194,49 @@ span #emphasis {
 }
 
 .logo {
-    width: 150px;
-    margin-right: 10px;
+    width: clamp(62px, 13.9vw, 150px);
+    margin-right: clamp(6px, 1vw, 10px);
     height: auto;
+    flex-shrink: 0;
 }
 
 #navbar {
     display: flex;
     align-items: center;
-    gap: clamp(0.8rem, 4vw, 2rem);    
+    gap: clamp(0.7rem, 3vw, 2rem);
     font-family: Syne, sans-serif;
 }
 
 #navbar a, #navbar .link {
-  display: flex;
-  align-items: center;
-  gap: 5px;  
+    display: flex;
+    align-items: center;
 }
 
 #navbar a {
     font-family: Syne, sans-serif;
     color: white;
     text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 10px;
-    transition: all 0.2s ease-in-out;
+    padding: 0;
+    transition: text-decoration-color 0.2s ease;
     outline: none;
     user-select: none;
+    font-size: clamp(0.75rem, 1.65vw, 1.1rem);
 }
 
 
 #navbar a:hover {
-    color: #222; /* darker text */
-    background-color: rgb(255 255 255 / 70%);
-    box-shadow: inset 2px 2px 5px rgb(0 0 0 / 30%),
-                inset -2px -2px 5px rgb(255 255 255 / 50%);
-    transform: translateY(1px);
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
 }
 
-/* Highlight active link (NavLink) */
 #navbar a.active {
-    color: #222; 
-    background-color: rgb(255 255 255 / 85%);
-    box-shadow: inset 0 0 8px rgb(109 109 109); 
+    color: white;
+}
+
+#navbar a:focus-visible {
+    outline: 1px solid currentcolor;
+    outline-offset: 5px;
 }
 
 
@@ -259,8 +247,7 @@ span #emphasis {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 90vw;
-    max-width: 400px;
+    width: min(90vw, 400px);
     aspect-ratio: 1;
     display: flex;
     align-items: center;
@@ -270,15 +257,15 @@ span #emphasis {
 }
 
 .center-logo img {
-    width: 125px;
+    width: clamp(78px, 32vw, 125px);
     height: auto;
     z-index: 10;
 }
 
 .option {
     position: absolute;
-    width: 125px;
-    height: 125px;
+    width: clamp(78px, 23.2vw, 125px);
+    height: clamp(78px, 23.2vw, 125px);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -309,8 +296,8 @@ span #emphasis {
 
 .option span {
     display: block;
-    margin-top: 15px;
-    font-size: 20px;
+    margin-top: clamp(4px, 1.4vw, 15px);
+    font-size: clamp(0.9rem, 3.8vw, 1.25rem);
     color: white;
     font-family: Syne, sans-serif;
     font-weight: 700;
@@ -359,14 +346,12 @@ span #emphasis {
 /* ==================== ANIMATIONS & EFFECTS ==================== */
 .hidden {
     opacity: 0;
-    filter: blur(5px);
-    transform: translateX(-100%);
-    transition: all 1s;
+    transform: translateX(-1rem);
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .show {
     opacity: 1;
-    filter: blur(0);
     transform: translateX(0);
 }
 
@@ -381,10 +366,10 @@ span #emphasis {
     color: transparent;
     background-clip: text;
     line-height: 1.6;
-    max-width: clamp(300px, 90%, 80ch);
+    max-width: min(100%, 80ch);
     font-family: Inter, sans-serif;
     margin: 0 auto;
-    padding: 20px;
+    padding: clamp(8px, 1.85vw, 20px);
     box-sizing: border-box;
     font-weight: 100;
     font-size: clamp(14px, 2.5vw, 16px);
@@ -401,11 +386,11 @@ span #emphasis {
     color: transparent;
     background-clip: text;
     line-height: 1.6;
-    font-size: 18px;
-    max-width: 550px;
+    font-size: clamp(14px, 1.67vw, 18px);
+    max-width: min(100%, 550px);
     font-family: Inter, sans-serif;
     margin: 0 auto;
-    padding: 20px;
+    padding: clamp(8px, 1.85vw, 20px);
     box-sizing: border-box;
     flex: 1;
 }
@@ -478,6 +463,8 @@ span #emphasis {
     justify-content: center;
     align-items: center;     
     text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* ==================== CONTENT SECTIONS ==================== */
@@ -490,7 +477,7 @@ main {
 
 section {
     color: #fff; 
-    padding: 20px;
+    padding: clamp(12px, 1.85vw, 20px);
     box-sizing: border-box; 
     line-height: 1.8; 
     background-color: transparent;
@@ -656,6 +643,12 @@ p.animate-lnos-text-3 {
     width: 100%;
 }
 
+@media (width <= 900px) {
+    .art-gallery {
+        column-count: 3;
+    }
+}
+
 .art-card {
     display: inline-block;
     width: 100%;
@@ -664,7 +657,7 @@ p.animate-lnos-text-3 {
     box-sizing: border-box;
     border-radius: 3px;
     transition: transform 0.3s ease, box-shadow 0.3s ease; 
-    will-change: transform;
+
 }
 
 .art-card {
@@ -688,7 +681,7 @@ p.animate-lnos-text-3 {
 
 
 .art-card:hover {
-    transform: translateY(-10px) scale(1.05);
+    transform: translateY(-4px) scale(1.02);
     box-shadow: 0 0 0 2px white;
 }
 
@@ -846,8 +839,9 @@ path {
 
 .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20em), 1fr));
     gap: 1em;
+    min-width: 0;
 }
 
 .projects article {
@@ -1119,6 +1113,7 @@ img.scroll-widget {
 
 #main-page-spin-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: 0;
     width: 100%;
     min-height: 55vh;
@@ -1128,6 +1123,11 @@ img.scroll-widget {
     text-align: center;
     overflow: visible;
     padding-top:0;
+}
+
+.intro-container {
+    width: 100%;
+    min-width: 0;
 }
 
 .website-block#lnos, 
@@ -1151,7 +1151,7 @@ img.scroll-widget {
     top: 0;
     right: 0;
 
-    transform: translate(50%, -50%) scale(0.6);
+    transform: translate(0, -50%) scale(0.6);
     transform-origin: center;
     opacity:0;
 
@@ -1182,7 +1182,7 @@ img.scroll-widget {
 }
 
 #bgspinner {
-    width: clamp(180px, 25vw, 380px);
+    width: min(70%, clamp(180px, 25vw, 380px));
     height:auto;
 
     filter: invert(1);
@@ -1193,14 +1193,14 @@ img.scroll-widget {
 }
 
 #tangyuan {
-    width: clamp(0px, 22vw, 370px);
+width: min(100%, 22vw, 370px);
     height: auto;
 
     transition: transform 0.3s ease;
 }
 
 #tangyuan-wrapper {
-    width: clamp(220px, 26vw, 400px);
+    width: min(100%, clamp(220px, 26vw, 400px));
     position: relative;
     animation: float 2s ease-in-out infinite;
     z-index: 2;
@@ -1213,7 +1213,7 @@ img.scroll-widget {
 
 #tangyuan:hover ~ #whatareyoulookingat {
     opacity: 1;
-    transform: translate(50%, -50%) scale(1);
+    transform: translate(0, -50%) scale(1);
     animation: jitter 0.15s infinite linear;
      
 }
@@ -1254,7 +1254,7 @@ img.scroll-widget {
     left: 0px;
     rotate: 0;
     height:auto;
-    width: 100vw;
+    width: 100%;
     z-index: 0;
     pointer-events: none;
     opacity: 0.8;
@@ -1266,20 +1266,30 @@ img.scroll-widget {
 
 /* ==================== Extra Hyperlink Gifs ===================== */
 #gifs2click {
-    display:grid;
+    display: grid;
     padding-top: 40px;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    height:200px;
-    width:100%;
-    gap:0px;
-    padding-left: 20px;
-    padding-right:20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 200px;
+    width: 100%;
+    gap: 0;
+    padding-inline: 20px;
+}
 
+#gifs2click > * {
+    display: grid;
+    min-width: 0;
+    place-items: center;
+}
+
+#gifs2click img,
+#gifs2click model-viewer {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(80px, 14vw, 150px) !important;
+    object-fit: contain;
 }
 
 #postit {
-    height: clamp(120px, 20vw, 180px) !important;
-    width: auto;
     transition: transform 0.3s ease;
     z-index: 1;
     transform: translate(-5px, 3px) rotate(-2deg);
@@ -1288,8 +1298,6 @@ img.scroll-widget {
 
 
 #dithercat {
-    height: clamp(120px, 20vw, 170px) !important;
-    width: auto;
     transition: transform 0.3s ease;
     z-index: 1;
     transform: translate(4px, -2px) rotate(1deg);
@@ -1297,8 +1305,6 @@ img.scroll-widget {
 }
 
 #dile {
-    height: clamp(120px, 20vw, 200px);
-    width: 200px;
     padding-bottom: 20px;
     transition: transform 0.3s ease;
     transform: translate(-3px, -4px) rotate(3deg);
@@ -1306,8 +1312,6 @@ img.scroll-widget {
 }
 
 #chels {
-    height: clamp(120px, 20vw, 230px);
-    width: auto;
     padding-bottom: 20px;
     transition: transform 0.3s ease;
     transform: translate(-1px, -7px) rotate(-3deg);
@@ -1376,52 +1380,6 @@ img.scroll-widget {
 }
 
 
-/* ==================== TRANSITIONS ==================== */
-.transition {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    z-index: 3000;
-    pointer-events: none;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-.transition-row {
-    height: 50vh;
-    display: flex;
-    margin: 0;
-    padding: 0;
-    gap: 0;
-    flex-shrink: 0;
-}
-
-.transition-row.row-1 .block {
-    transform-origin: top;
-}
-
-.transition-row.row-2 .block {
-    transform-origin: bottom;
-}
-
-.block {
-    flex: none;
-    width: 20%;
-    margin: 0;
-    padding: 0;
-    background-color: black;
-    min-height: 1px;
-    will-change: transform;
-    visibility: visible;
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
-}
-
 /* ==================== KEYFRAME ANIMATIONS ==================== */
 @keyframes rotate {
     0% {
@@ -1482,44 +1440,45 @@ button:focus-visible {
   outline: 2px solid #aaa; /* optional: keep keyboard-accessible focus */
 }
 
+@media (width <= 640px) {
+    .art-gallery {
+        column-count: 2;
+        column-gap: 8px;
+    }
+}
+
 /* ==================== MOBILE (small screens) ==================== */
-@media (max-width: 600px) {
-    /* Reduce large paddings inside the dark section so content fits */
+@media (width <= 600px) {
     .main-page .black-space {
         padding-left: 6%;
         padding-right: 6%;
+        padding-bottom: 24px;
     }
 
-    /* Stack the main spin grid into a single column and allow it to grow */
     #main-page-spin-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1rem;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.4fr);
+        gap: 8px;
         width: 100%;
-        min-height: auto;
+        min-height: 0;
         margin: 0 auto;
-        justify-items: center;
-        align-items: start;
-        overflow: visible;
+        place-items: center stretch;
     }
 
-    /* Make the intro container fluid and let text determine height */
     .intro-container {
         width: 100%;
-        max-width: 100%;
+        max-width: none;
+        min-width: 0;
         padding: 0;
-        box-sizing: border-box;
     }
 
-    /* Ensure primary text is readable and doesn't force overflow */
     .animate-lnos-text,
     .animate-lnos-text-2,
     .animate-lnos-text-3,
     .animate-about,
     .animate-about-2 {
         max-width: 100% !important;
-        padding: 12px !important;
-        font-size: 16px !important;
+        padding: 8px !important;
+        font-size: clamp(14px, 3.8vw, 16px) !important;
         line-height: 1.5;
         text-align: center;
         margin: 0 auto;
@@ -1527,63 +1486,90 @@ button:focus-visible {
         background-clip: text;
     }
 
-    /* Reduce extra decorative/large elements that break layout on mobile */
-    #bgspinner,
-    #tangyuan-wrapper,
-    .halftone-gradient,
-    #gifs2click{
-        display: none !important;
-    }
-
-    /* Keep handwritten headings visible but smaller */
     #what-handwritten,
     #about-handwritten {
         height: auto;
-        max-width: 85%;
+        max-width: min(85%, 520px);
         transform: none !important;
     }
 
-    /* Hide the big scroll arrow on small screens to avoid overlaps */
-    .scroll-arrow {
-        display: none !important;
-    }
-
-    /* Make images responsive and never overflow their container */
     img {
         max-width: 100%;
         height: auto;
         display: block;
     }
 
-    /* tighten spacing for the intro area */
     #intro-container {
-        padding-top: 6px;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        padding: 8px;
+        border-radius: 12px;
     }
 
-    img#me{
-        height:0px;
-        width:0px;
-        visibility: hidden;
+    section#photo {
+        gap: 8px;
+        align-items: center;
     }
 
-    img#photoframe{
-        height:0px;
-        width:0px;
-        visibility: hidden;
+    #photo-wrapper {
+        flex: 0 0 clamp(80px, 24vw, 140px);
+        width: clamp(80px, 24vw, 140px);
+        padding-left: 0;
     }
 
-    #photo-wrapper{
-        height:0px;
-        width:0px;
-        display:none;
+    p.animate-about,
+    p.animate-about-2 {
+        padding: 8px;
+        font-size: clamp(14px, 3.8vw, 16px);
+        line-height: 1.5;
     }
 
-    .logo{
-        display:none;
+    .scroll-arrow {
+        top: 82%;
     }
 
-    #topbar{
-        width:100vw;
+    #bgspinner {
+        width: min(70%, clamp(70px, 30vw, 150px));
+    }
+
+    #tangyuan-wrapper {
+        width: min(100%, clamp(70px, 30vw, 150px));
+    }
+
+    #gifs2click {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        height: auto;
+        gap: 4px;
+        padding: 18px 0 0;
+    }
+
+    #gifs2click img,
+    #gifs2click model-viewer {
+        width: 100%;
+        max-width: 100%;
+        height: clamp(50px, 18vw, 80px) !important;
+        padding: 0;
+        object-fit: contain;
+    }
+
+    #dile {
+        width: 100%;
+    }
+
+    .projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
