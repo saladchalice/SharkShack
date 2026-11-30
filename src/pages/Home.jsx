@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import garlicStill from "../../images/assets/garlic/still.png";
 import garlicScream from "../../images/assets/garlic/scream.png";
+import aboutPortrait from "../../images/assets/me.jpg";
 
 function Home() {
   useEffect(() => {
@@ -336,7 +337,7 @@ function Home() {
 
             <div id="photo-wrapper">
               <img
-                src={`${import.meta.env.BASE_URL}images/assets/me.jpg`}
+                src={aboutPortrait}
                 alt="me"
                 id="me"
                 loading="lazy"

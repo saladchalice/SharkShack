@@ -71,6 +71,9 @@ function Navigation() {
             </div>
           )}
         </div>
+        <NavLink to="/blog">
+          Blog
+        </NavLink>
         <NavLink to="/projects">
           Projects
         </NavLink>
