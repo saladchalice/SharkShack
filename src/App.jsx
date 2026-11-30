@@ -1,9 +1,11 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Route, Routes, NavLink, useLocation } from "react-router-dom";
 import './css/App.css';
 
 const DataPortfolio = lazy(() => import("./pages/DataPortfolio"));
 const PhotoPortfolio = lazy(() => import("./pages/PhotoPortfolio"));
+const GamingPortfolio = lazy(() => import("./pages/GamingPortfolio"));
 const ArtPortfolio = lazy(() => import("./pages/ArtPortfolio"));
 const Home = lazy(() => import("./pages/Home"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -11,6 +13,24 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 
 
 function Navigation() {
+  const location = useLocation();
+  const [photosMenuOpen, setPhotosMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setPhotosMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!photosMenuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setPhotosMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [photosMenuOpen]);
+
   return (
     <div id="topbar">
       <img 
@@ -25,9 +45,32 @@ function Navigation() {
         <NavLink to="/art">
           Art
         </NavLink>
-        <NavLink to="/photos">
-          Photos
-        </NavLink>
+        <div className="photos-nav-dropdown">
+          <NavLink
+            to="/photos"
+            className={({ isActive }) =>
+              isActive || location.pathname === "/gaming" ? "active" : undefined
+            }
+          >
+            Photos
+          </NavLink>
+          <button
+            type="button"
+            className={`photos-nav-toggle${photosMenuOpen ? " open" : ""}`}
+            aria-label="Toggle photo pages"
+            aria-expanded={photosMenuOpen}
+            aria-controls="photos-nav-menu"
+            onClick={() => setPhotosMenuOpen((open) => !open)}
+          >
+            <ChevronDown size={14} aria-hidden="true" />
+          </button>
+          {photosMenuOpen && (
+            <div className="photos-nav-menu" id="photos-nav-menu">
+              <NavLink to="/photos">Photography</NavLink>
+              <NavLink to="/gaming">Gaming</NavLink>
+            </div>
+          )}
+        </div>
         <NavLink to="/projects">
           Projects
         </NavLink>
@@ -84,6 +127,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/art" element={<ArtPortfolio />} />
               <Route path="/photos" element={<PhotoPortfolio />} />
+              <Route path="/gaming" element={<GamingPortfolio />} />
               <Route path="/projects" element={<DataPortfolio />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />

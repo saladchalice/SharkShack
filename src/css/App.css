@@ -238,6 +238,66 @@ span #emphasis {
     outline-offset: 5px;
 }
 
+.photos-nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+#navbar .photos-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+}
+
+#navbar .photos-nav-toggle svg {
+    transition: transform 160ms ease;
+}
+
+#navbar .photos-nav-toggle.open svg {
+    transform: rotate(180deg);
+}
+
+#navbar .photos-nav-toggle:focus-visible {
+    outline: 1px solid currentcolor;
+    outline-offset: 2px;
+}
+
+.photos-nav-menu {
+    position: absolute;
+    top: calc(100% + 13px);
+    left: 0;
+    z-index: 1001;
+    display: grid;
+    min-width: 150px;
+    padding: 7px;
+    border: 1px solid rgb(255 255 255 / 22%);
+    background: #111;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 35%);
+}
+
+#navbar .photos-nav-menu a {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+}
+
+#navbar .photos-nav-menu a:hover,
+#navbar .photos-nav-menu a.active {
+    background: rgb(255 255 255 / 9%);
+}
+
+#navbar .photos-nav-menu a:focus-visible {
+    outline-offset: -2px;
+}
+
 
 
 /* ==================== COMPASS NAVIGATION ==================== */
@@ -1377,6 +1437,16 @@ img.scroll-widget {
     background-image: 
         linear-gradient(to top, rgb(0 0 0 / 40%), rgb(0 0 0 / 0%)),
         url('/images/photos/icelake.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin-top:10vh;
+}
+
+#gaming-gallery-container {
+    background-image: 
+        linear-gradient(to top, rgb(0 0 0 / 40%), rgb(0 0 0 / 0%)),
+        url('/images/art/soldier.jpg');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;

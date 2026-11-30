@@ -1,0 +1,23 @@
+[
+  { "src": "images/videogame_photos/cyberpunk/nightcity.png", "name": "night city", "game": "cyberpunk 2077", "tags": ["cyberpunk", "2026"] },
+  { "src": "images/videogame_photos/cyberpunk/cynosure.png", "name": "cynosure", "game": "cyberpunk 2077", "tags": ["cyberpunk", "2025"] },
+  { "src": "images/videogame_photos/cyberpunk/barghest.png", "name": "barghest", "game": "cyberpunk 2077", "tags": ["cyberpunk", "2026"] },
+  { "src": "images/videogame_photos/cyberpunk/totentanz.png", "name": "totentanz", "game": "cyberpunk 2077", "tags": ["cyberpunk", "2026"] },
+  { "src": "images/videogame_photos/cyberpunk/dogtown.png", "name": "dogtown", "game": "cyberpunk 2077", "tags": ["cyberpunk", "2026"] },
+    { "src": "images/videogame_photos/cyberpunk/polluted.png", "name": "polluted", "game": "cyberpunk 2077", "tags": ["cyberpunk", "2026"] },
+
+  { "src": "images/videogame_photos/rdr2/dawn.png", "name": "dawn", "game": "red dead redemption 2", "tags": ["rdr2", "2026"] },
+  { "src": "images/videogame_photos/rdr2/mud.png", "name": "mud", "game": "red dead redemption 2", "tags": ["rdr2", "2026"] },
+  { "src": "images/videogame_photos/rdr2/sundown.png", "name": "sundown", "game": "red dead redemption 2", "tags": ["rdr2", "2026"] },
+
+  { "src": "images/videogame_photos/afop/kinglor.jpg", "name": "kinglor", "game": "avatar: frontiers of pandora", "tags": ["afop", "2026"] },
+  { "src": "images/videogame_photos/afop/stormglider.png", "name": "stormglider", "game": "avatar: frontiers of pandora", "tags": ["afop", "2026"] },
+
+
+  { "src": "images/videogame_photos/odyssey/odyssey.png", "name": "sundown", "game": "assassin's creed: odyssey", "tags": ["ac: odyssey", "2024"] },
+
+
+  { "src": "images/videogame_photos/shadows/yasuke.jpg", "name": "yasuke", "game": "assassin's creed: shadows", "tags": ["ac: shadows", "2025"] },
+  { "src": "images/videogame_photos/shadows/naoe.jpg", "name": "naoe", "game": "assassin's creed: shadows", "tags": ["ac: shadows", "2025"] }
+
+]

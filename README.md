@@ -10,3 +10,11 @@ Currently, two official plugins are available:
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Gaming photo gallery
+
+The Gaming page reads an array of photo entries from `public/lib/videogamephotos.json`.
+Store the images under `public/images/videogamephotos/` and use paths such as
+`images/videogamephotos/example.jpg` in each entry's `src`. Entries can include
+`name`, `description`, and a `tags` array; the page builds its tag filter from
+those tags.
