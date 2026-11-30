@@ -301,7 +301,7 @@ function PhotoPortfolio() {
           ) : view === "map" ? (
             <>
               <p className="photo-map-note">
-                Map pins show approximate locations inferred from photo tags and titles, not exact capture coordinates.
+              ...
               </p>
               <Suspense fallback={<p className="photo-map-loading">Loading map…</p>}>
                 <PhotoMap photos={filteredProjects} onPhotoClick={handleOpen} />
