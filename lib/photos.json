@@ -3,13 +3,21 @@
   { "src": "images/photos/san_francisco/car.jpg", "name": "lovebirds", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
   { "src": "images/photos/san_francisco/car2.jpg", "name": "from above", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
   { "src": "images/photos/san_francisco/chinatown.jpg", "name": "chinatown", "tags": ["california", "usa", "san francisco", "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/san_francisco/pier39.jpg", "name": "pier39", "tags": ["california", "usa", "san francisco", "iphone", "2026"] },
+  { "src": "images/photos/san_francisco/trolley.jpg", "name": "trolley", "description":"taking the trolley with shae.", "tags": ["california", "usa", "san francisco", "iphone", "2026"] },
 
   { "src": "images/photos/vienna/church2.png", "name": "aus vienna mit love", "tags": ["vienna", "austria",  "sony cybershot DSC-HX100V", "2026"] },
   { "src": "images/photos/vienna/cemetery.jpg", "name": "cimitiere des rois", "tags": ["vienna", "austria", "sony cybershot DSC-HX100V", "2026"] },
   { "src": "images/photos/vienna/love.jpg", "name": "before sunrise", "tags": ["vienna", "austria", "sony cybershot DSC-HX100V", "2026"] },
 
 
-  { "src": "images/photos/x8.jpg", "name": "xlerator", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2025"] },
+
+  { "src": "images/photos/mtpalomar.jpg", "name": "palomar mountain", "tags": ["california", "palomar mountain", "usa", "sony cybershot DSC-HX100V", "2025"] },
+  { "src": "images/photos/mtpalomartrail.jpg", "name": "palomar mountain", "tags": ["california", "palomar mountain", "usa", "sony cybershot DSC-HX100V", "2025"] },
+  { "src": "images/photos/gasworks.jpg", "name": "gasworks park", "tags": ["washington", "downtown seattle", "usa", "sony cybershot DSC-HX100V", "2026"] },
+
+
+  { "src": "images/photos/x8.jpg", "name": "xlerator", "tags": ["california", "knott's berry farm", "usa", "sony cybershot DSC-HX100V", "2025"] },
   { "src": "images/photos/icelake.jpg", "name": "ice lake", "tags": ["canada", "banff national park", "sony cybershot DSC-HX100V", "landscape", "2023"] },
   { "src": "images/photos/joshuatree.jpg", "name": "joshua tree overlook", "description": "at the top of this peak rested a fat seal...", "tags": ["california", "usa", "nature", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/alley.jpg", "name": "montreal alley", "tags": ["canada", "montreal", "sony cybershot DSC-HX100V", "2024"] },
@@ -20,8 +28,9 @@
   { "src": "images/photos/montagne.jpg", "name": "montagne", "tags": ["canada", "banff national park", "sony cybershot DSC-HX100V", "landscape", "2023"] },
   { "src": "images/photos/friends.jpg", "name": "friends", "tags": ["california", "santa barbara","usa", "sony cybershot DSC-HX100V", "2025"] },
   { "src": "images/photos/pier.jpg", "name": "sb pier", "tags": ["california","santa barbara", "usa", "sony cybershot DSC-HX100V", "2026"] },
+  { "src": "images/photos/seattlestadium.jpg", "name": "view of seattle", "tags": ["washington", "downtown seattle", "usa", "sony cybershot DSC-HX100V", "2026"] },
 
-  { "src": "images/photos/olympic.jpg", "name": "olympic national park", "tags": ["washington", "usa", "iphone", "2023"] },
+  { "src": "images/photos/olympic.jpg", "name": "olympic national park", "tags": ["washington", "olympic national park", "usa", "iphone", "2023"] },
   { "src": "images/photos/cathedral.jpg", "name": "notre dame de montreal", "tags": ["canada", "montreal", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/napoleon.jpg", "name": "a very eventful birthday", "tags": ["usa", "california", "la jolla", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/olympic3.jpg", "name": "olympic national park", "tags": ["washington", "seattle", "usa", "iphone", "2023"] },
@@ -33,7 +42,7 @@
 
   { "src": "images/photos/olympic2.jpg", "name": "olympic national park", "tags": ["washington", "usa", "iphone", "2023"] },
   
-  { "src": "images/photos/duotree.jpg", "name": "bitty and fatty", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2024"] },
+  { "src": "images/photos/duotree.jpg", "name": "bitty and fatty", "tags": ["california", "joshua tree", "usa", "sony cybershot DSC-HX100V", "2024"] },
   { "src": "images/photos/montreal.jpg", "name": "montreal", "tags": ["canada", "iphone", "2024"] },
   { "src": "images/photos/ireland.jpg", "name": "ireland", "tags": ["ireland", "iphone", "2023"] },
   { "src": "images/photos/giraffe.jpg", "name": "giraffe in palm springs", "tags": ["california", "usa", "sony cybershot DSC-HX100V", "2025"] },
