@@ -12,14 +12,4 @@ Arrival
 
 
 
-Airport shuttle will take me to the METT Barcelona.
-Dinner at the hotel restaurant. I can attempt to hit town – or explore the immediate area. 
-Decision: Dinner at the hotel. Stay in and rest. 
-December 5th
-Morning: Relax at the hotel. Leave for the stadium with the Midea transport.
-
-Marquee Event: Barcelona vs. Celta Vigo, 12:00 PM. 
-Transport from hotel arranged by Midea. 
-Bring ID. 
-
-
+i'm shipping out to barcelona in 2 days... still have so much work to do...

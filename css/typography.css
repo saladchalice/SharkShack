@@ -1,11 +1,10 @@
 /* typography.css */
 
-/* Import a Google Font (example: Roboto) */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* Basic Typography Reset */
 body, html {
-    font-family: Syne, sans-serif; /* Apply Syne font globally */
+    font-family: Inter, sans-serif;
     font-size: 16px; /* Base font size */
     line-height: 1.5; /* Base line height */
     color: #333; /* Default text color */
@@ -15,7 +14,7 @@ body, html {
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-    font-family: Syne, sans-serif; /* Apply Syne font globally */
+    font-family: Inter, sans-serif;
     font-weight: 700; /* Bold headings */
     margin-bottom: 1rem;
     color: #222; /* Slightly darker color for headings */
@@ -59,7 +58,7 @@ blockquote {
 
 /* Code */
 code {
-    font-family: Syne, sans-serif; /* Apply Syne font globally */
+    font-family: Inter, sans-serif;
     font-size: 0.875em;
     background-color: #f8f8f8;
     padding: 0.2rem 0.4rem;

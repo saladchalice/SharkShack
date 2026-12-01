@@ -188,7 +188,7 @@ export async function fetchJSON(url) {
       // Create heading element dynamically based on headingLevel
       const heading = document.createElement(headingLevel);
       heading.textContent = title;
-      heading.style.fontFamily = 'Inter, sans-serif'; // Apply the Syne font
+      heading.style.fontFamily = 'Inter, sans-serif';
 
 
       // Create tags container

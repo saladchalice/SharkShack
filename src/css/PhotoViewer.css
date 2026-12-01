@@ -34,7 +34,7 @@
   border-radius: 12px;
   background: rgb(0 0 0 / 70%);
   color: white;
-  font-family: Syne, sans-serif;
+  font-family: Inter, sans-serif;
 }
 
 .photo-viewer-description h3 {
@@ -62,7 +62,7 @@
   transform: translateX(-50%);
   background: rgb(0 0 0 / 80%);
   color: white;
-  font-family: Syne, sans-serif;
+  font-family: Inter, sans-serif;
 }
 
 .photo-viewer-caption h2 {

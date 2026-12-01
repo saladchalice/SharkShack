@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Route, Routes, NavLink, useLocation } from "react-router-dom";
 import './css/App.css';
@@ -11,6 +11,31 @@ const Home = lazy(() => import("./pages/Home"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 
+
+class RouteErrorBoundary extends Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    console.error("A route failed to load:", error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="route-error" role="alert">
+          <p>This page couldn't load. Please try another section.</p>
+          <NavLink to="/">Return home</NavLink>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 function Navigation() {
   const location = useLocation();
@@ -125,17 +150,19 @@ function App() {
         <div className="app">
           <Navigation />
           <img src={`${import.meta.env.BASE_URL}images/star.svg`} className="scroll-widget" alt="scroll" />
-          <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/art" element={<ArtPortfolio />} />
-              <Route path="/photos" element={<PhotoPortfolio />} />
-              <Route path="/gaming" element={<GamingPortfolio />} />
-              <Route path="/projects" element={<DataPortfolio />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
-            </Routes>
-          </Suspense>
+          <RouteErrorBoundary key={location.pathname}>
+            <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/art" element={<ArtPortfolio />} />
+                <Route path="/photos" element={<PhotoPortfolio />} />
+                <Route path="/gaming" element={<GamingPortfolio />} />
+                <Route path="/projects" element={<DataPortfolio />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
+              </Routes>
+            </Suspense>
+          </RouteErrorBoundary>
         </div>
       </div>
     </div>

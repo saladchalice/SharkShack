@@ -29,7 +29,7 @@ p {
 }
 
 h2 {
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
     display: inline-block;
     font-size: 2em;
     color: #fff;
@@ -90,6 +90,22 @@ span #emphasis {
     display: none;
 }
 
+.route-error {
+    display: grid;
+    min-height: 60vh;
+    align-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: clamp(24px, 5vw, 48px);
+    color: #fff;
+    text-align: center;
+}
+
+.route-error a {
+    color: #fff;
+    text-underline-offset: 0.25em;
+}
+
 
 
 /* Main page background container */
@@ -110,13 +126,82 @@ span #emphasis {
 }
 
 .main-page .black-space {
-    background: linear-gradient(180deg, #000 60%, #020711 100%);
+    background: #000;
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
     overflow: hidden;
-    padding-inline: clamp(20px, 7vw, 120px);
+    padding: 0;
     position: relative;
+    isolation: isolate;
+}
+
+.home-background-collage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(18, minmax(0, 1fr));
+    gap: clamp(2px, 0.5vw, 8px);
+    padding: clamp(3px, 0.75vw, 12px);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background: #000;
+}
+
+.home-background-collage::after {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 30%);
+    content: "";
+}
+
+.home-background-collage__tile {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    opacity: 0.78;
+    filter: saturate(0.82) contrast(1.05);
+}
+
+.home-strip-cliffs {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: clamp(220px, 32vw, 360px);
+    opacity: 0.44;
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+    filter: invert(1);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+}
+
+.home-content-strip {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+    width: 100%;
+    max-width: 660px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 36px) clamp(32px, 5vh, 56px);
+    border-inline: 1px solid rgb(255 255 255 / 12%);
+    background: #000;
+}
+
+.home-content-strip > :not(.home-strip-cliffs) {
+    position: relative;
+    z-index: 1;
 }
 
 .website-block {
@@ -126,7 +211,7 @@ span #emphasis {
     padding: 15px;
     margin: 0 auto; 
     text-align: center;
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
     background-color: transparent;
     overflow: hidden;
     transition: opacity 1s, filter 1s, transform 1s;
@@ -203,7 +288,7 @@ span #emphasis {
     display: flex;
     align-items: center;
     gap: clamp(0.7rem, 3vw, 2rem);
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
 }
 
 #navbar a, #navbar .link {
@@ -212,7 +297,7 @@ span #emphasis {
 }
 
 #navbar a {
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
     color: white;
     text-decoration: none;
     padding: 0;
@@ -334,7 +419,7 @@ span #emphasis {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
     transition: transform 0.3s ease, opacity 0.3s ease;
     will-change: transform, opacity;
 }
@@ -362,7 +447,7 @@ span #emphasis {
     margin-top: clamp(4px, 1.4vw, 15px);
     font-size: clamp(0.9rem, 3.8vw, 1.25rem);
     color: white;
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
     font-weight: 700;
 }
 
@@ -442,12 +527,8 @@ span #emphasis {
 
 .animate-about, 
 .animate-about-2 {
-    /* background: linear-gradient(to right, rgb(255, 255, 255) 50%, rgb(37, 37, 37) 50%); */
-    background: white;
-    background-size: 200% 100%;
-    background-position-x: 100%;
-    color: transparent;
-    background-clip: text;
+    background: none;
+    color: #fff;
     line-height: 1.6;
     font-size: clamp(14px, 1.67vw, 18px);
     max-width: min(100%, 550px);
@@ -535,7 +616,7 @@ main {
     color: #fff;
     padding: 20px;
     box-sizing: border-box;
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
 }
 
 section {
@@ -560,7 +641,7 @@ section {
     text-align: left;
     padding: 15px;
     box-sizing: border-box;
-    font-family: Syne, sans-serif;
+    font-family: Inter, sans-serif;
     font-size: 0.875em;
 }
 
@@ -597,15 +678,13 @@ section#socials a:hover img {
 
 #intro-container {
     min-height: 0;
-    padding: clamp(18px, 3vw, 34px);
+    padding: 0;
     width: 100%;
     max-width: none;
     margin: 0 auto;
     box-sizing: border-box;
-    background-color: #000000c2;
+    background-color: transparent;
     opacity: 1;
-    border-radius: 2px;
-    border: 1px dotted white;
     z-index: 1;
 }
 
@@ -631,11 +710,13 @@ section#socials a:hover img {
 
 section#photo {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 32vw, 360px);
-    grid-template-areas: "copy portrait";
-    align-items: center;
-    gap: clamp(24px, 4vw, 56px);
-    width: min(100%, 1120px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "portrait"
+        "copy";
+    align-items: start;
+    gap: clamp(40px, 5vw, 56px);
+    width: 100%;
     margin: 0 auto;
     text-align: left;
     padding: clamp(20px, 3vw, 36px) 0;
@@ -649,7 +730,7 @@ section#photo #intro-container {
     position: relative;
     grid-area: portrait;
     justify-self: center;
-    width: clamp(180px, 26vw, 360px);
+    width: clamp(180px, 34vw, 250px);
     max-width: 100%;
     aspect-ratio: 1;
     padding: 0;
@@ -1099,64 +1180,75 @@ img.scroll-widget {
     cursor: pointer;
 }
 
+.hero-slogan {
+    position: absolute;
+    top: clamp(6rem, 20vh, 10rem);
+    left: clamp(1rem, 4vw, 4rem);
+    z-index: 1;
+    max-width: 80vw;
+    margin: 0;
+    color: rgb(255 255 255 / 92%);
+    font-size: clamp(3.5rem, 12vw, 7rem);
+
+    line-height: 0.82;
+    letter-spacing: -0.07em;
+    pointer-events: none;
+    transform: translate3d(0, var(--parallax-y, 0px), 0);
+    will-change: transform;
+}
+
+.hero-slogan span {
+    display: block;
+}
+
+.hero-slogan small {
+    display: block;
+    margin-top: 1.5rem;
+    font-size: clamp(0.9rem, 2vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+}
+
+.compass-container {
+    z-index: 2;
+}
+
 /* ==================== MAIN PAGE GRID ==================== */
 #main-page-container {
     display: grid;
     place-items: center;
-    width: min(100%, 1120px);
+    width: 100%;
     height: clamp(160px, 21vh, 280px);
     margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 48px);
+    padding-inline: 0;
     padding-top: clamp(20px, 2vh, 50px);
+    position: relative;
     z-index: 1;
+    isolation: isolate;
 }
 
-#about-handwritten {
-    height: clamp(60px, 10vh, 180px);
+.home-section-title {
+    position: relative;
+    display: block;
     width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    color: #fff;
+    font-family: Inter, sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.06em;
     z-index: 2;
-}
-
-#what-handwritten {
-    height: clamp(70px, 10vh, 140px);
-    width: auto;
-    max-width: min(85%, 520px);
-    object-fit: contain;
-    z-index: 2;
-}
-
-#about-handwritten, 
-#about-heading-background, 
-#what-handwritten, 
-#what-heading-background {
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 65%);
     grid-column: 1;
     grid-row: 1;
-
-}
-
-
-#about-heading-background {
-    background-image: 
-        linear-gradient(to top, rgb(0 0 0 / 40%), rgb(0 0 0 / 0%)),
-        url('/images/art/bridge.jpg');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: clamp(70px, 10vh, 140px);
-    z-index: 1;
-}
-
-#what-heading-background {
-    background-image: 
-        linear-gradient(to top, rgb(0 0 0 / 40%), rgb(0 0 0 / 0%)),
-        url('/images/art/lake.jpg');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: clamp(70px, 10vh, 140px);
-    z-index: 1;
+    transition: transform 0.3s ease;
 }
 
 
@@ -1164,27 +1256,37 @@ img.scroll-widget {
     max-width:20%;
 }
 
-#what-handwritten, 
-#about-handwritten {
-    transition: transform 0.3s ease;
-    /* outline: 1px solid red; */
-
+#main-spin-section{
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    margin-inline: auto;
+    padding: 0 0 clamp(32px, 5vw, 56px);
 }
 
-
-#main-spin-section{
-    width: min(100%, 1120px);
-    margin-inline: auto;
-    padding: 0 0 clamp(56px, 8vw, 100px);
+.home-crab-texture {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: min(calc(100% + clamp(36px, 8vw, 72px)), 660px);
+    max-width: none;
+    height: auto;
+    opacity: 0.4;
+    pointer-events: none;
+    /* Center the visible dither pixels, not the transparent image margins. */
+    transform: translate(-45%, -50%);
 }
 
 #main-page-spin-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
-    gap: clamp(22px, 4vw, 56px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 34px);
     width: 100%;
     min-height: 0;
-    align-items: center;
+    align-items: stretch;
     overflow: visible;
     padding-top: 0;
 }
@@ -1192,10 +1294,10 @@ img.scroll-widget {
 .intro-container {
     width: 100%;
     min-width: 0;
-    padding: clamp(18px, 3vw, 34px);
-    border: 1px dotted rgb(255 255 255 / 42%);
-    border-radius: 2px;
-    background: linear-gradient(145deg, rgb(20 20 20 / 76%), rgb(0 0 0 / 44%));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     position: relative;
     z-index: 2;
 }
@@ -1206,7 +1308,135 @@ img.scroll-widget {
     text-align: left;
 }
 
+/* Home Scroll Gallery Styling */
+.home-scroll-gallery {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    margin-bottom: clamp(24px, 5vh, 48px);
+    padding: clamp(16px, 3vw, 28px) 0;
+    z-index: 0;
+    isolation: isolate;
+}
 
+.gallery-photo {
+    position: relative;
+    display: block;
+    flex: none;
+    width: min(82%, 480px);
+    max-width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 1px solid rgb(255 255 255 / 24%);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 42%);
+    transition: opacity 350ms ease, filter 350ms ease, transform 350ms ease;
+}
+
+.gallery-photo:not(.gallery-photo--side):not(.gallery-photo--one) {
+    margin-block-start: -1.75rem;
+}
+
+.gallery-photo:hover {
+    opacity: 0.82;
+    filter: saturate(0.85);
+    transform: translateX(var(--photo-shift, 0%)) rotate(var(--photo-tilt, 0deg)) scale(1.015);
+}
+
+.gallery-photo--one {
+    align-self: center;
+    --photo-shift: -2%;
+    --photo-tilt: -6deg;
+    transform: translateX(var(--photo-shift)) rotate(var(--photo-tilt));
+    z-index: 1;
+}
+
+.gallery-photo--two {
+    align-self: flex-start;
+    margin-left: 4%;
+    --photo-shift: 1%;
+    --photo-tilt: 5deg;
+    transform: translateX(var(--photo-shift)) rotate(var(--photo-tilt));
+    z-index: 2;
+}
+
+.gallery-photo--three {
+    align-self: flex-end;
+    margin-right: 4%;
+    --photo-shift: -1%;
+    --photo-tilt: 4deg;
+    transform: translateX(var(--photo-shift)) rotate(var(--photo-tilt));
+    z-index: 1;
+}
+
+.gallery-photo--four {
+    align-self: flex-start;
+    margin-left: 8%;
+    --photo-shift: 2%;
+    --photo-tilt: -7deg;
+    transform: translateX(var(--photo-shift)) rotate(var(--photo-tilt));
+    z-index: 2;
+}
+
+.home-scroll-gallery__side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: clamp(96px, 24%, 150px);
+    pointer-events: none;
+}
+
+.gallery-photo.gallery-photo--side {
+    position: absolute;
+    left: auto;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    z-index: 3;
+}
+
+.gallery-photo--side-one {
+    top: 8%;
+    --photo-tilt: 6deg;
+    transform: translateX(var(--photo-shift, 0%)) rotate(var(--photo-tilt));
+}
+
+.gallery-photo--side-two {
+    top: 41%;
+    --photo-tilt: -5deg;
+    transform: translateX(var(--photo-shift, 0%)) rotate(var(--photo-tilt));
+}
+
+.gallery-photo--side-three {
+    top: 74%;
+    --photo-tilt: 4deg;
+    transform: translateX(var(--photo-shift, 0%)) rotate(var(--photo-tilt));
+}
+
+.scroll-fade {
+    opacity: 0;
+    transition: opacity 700ms ease;
+}
+
+.scroll-fade.is-visible {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-fade {
+        opacity: 1;
+        transition: none;
+    }
+
+    #gifs2click > * {
+        animation: none;
+    }
+}
+/* ------------------------------------------- */
 
 .website-block#lnos, 
 #welcome {
@@ -1281,11 +1511,9 @@ img.scroll-widget {
 }
 
 #tangyuan-wrapper {
-    grid-row: 1;
-    grid-column: 2;
     display: grid;
     place-items: center;
-    width: min(100%, clamp(230px, 31vw, 390px));
+    width: min(100%, clamp(220px, 30vw, 340px));
     aspect-ratio: 1;
     position: relative;
     place-self: center;
@@ -1340,42 +1568,45 @@ img.scroll-widget {
     pointer-events: none;
 }
 
-#cliffs {
-    position: absolute;
-    bottom: 0px;
-    left: 0px;
-    rotate: 0;
-    height:auto;
-    width: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.8;
-    object-fit: contain;
-    user-select: none;
-    filter:invert(100%);
-}
-
-
 /* ==================== Extra Hyperlink Gifs ===================== */
 #gifs2click {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
     gap: clamp(8px, 1.8vw, 20px);
-    padding-top: clamp(20px, 3vw, 34px);
+    padding-top: 0;
 }
 
 #gifs2click > * {
     display: grid;
     min-width: 0;
+    height: clamp(88px, 12vw, 138px);
     place-items: center;
+    animation: home-icon-drift 4.2s ease-in-out infinite;
 }
 
-#gifs2click img,
-#gifs2click model-viewer {
+#gifs2click > :nth-child(2) {
+    animation-delay: -1.05s;
+}
+
+#gifs2click > :nth-child(3) {
+    animation-delay: -2.1s;
+}
+
+#gifs2click > :nth-child(4) {
+    animation-delay: -3.15s;
+}
+
+#gifs2click img {
     width: 100%;
     max-width: 100%;
     height: clamp(88px, 12vw, 138px) !important;
+    object-fit: contain;
+}
+
+#gifs2click model-viewer {
+    width: 100%;
+    max-width: 100%;
     object-fit: contain;
 }
 
@@ -1394,16 +1625,14 @@ img.scroll-widget {
 }
 
 #dile {
-    padding-bottom: 20px;
     transition: transform 0.3s ease;
     transform: translate(-3px, -4px) rotate(3deg);
 
 }
 
 #chels {
-    padding-bottom: 20px;
     transition: transform 0.3s ease;
-    transform: translate(-1px, -7px) rotate(-3deg);
+    transform: scale(1.7) translate(-1px, -7px) rotate(-3deg);
 }
 
 #dile:hover {
@@ -1419,7 +1648,7 @@ img.scroll-widget {
 }
 
 #chels:hover {
-    transform: scale(1.2);
+    transform: scale(1.8);
 }
 
 
@@ -1510,6 +1739,17 @@ img.scroll-widget {
     }
 }
 
+@keyframes home-icon-drift {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -10px;
+    }
+}
+
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% {
         transform: translateY(0);
@@ -1547,10 +1787,6 @@ button:focus-visible {
 }
 
 @media (width <= 760px) {
-    .main-page .black-space {
-        padding-inline: clamp(16px, 5vw, 36px);
-    }
-
     #main-page-spin-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
@@ -1566,7 +1802,7 @@ button:focus-visible {
         width: 100%;
         max-width: none;
         min-width: 0;
-        padding: clamp(16px, 4vw, 24px);
+        padding: 0;
     }
 
     #tangyuan-wrapper {
@@ -1579,13 +1815,16 @@ button:focus-visible {
     #gifs2click {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         height: auto;
-        gap: 12px;
-        padding-top: 22px;
+        gap: clamp(16px, 4vw, 20px);
+        padding-top: 26px;
     }
 
-    #gifs2click img,
-    #gifs2click model-viewer {
-        height: clamp(84px, 23vw, 120px) !important;
+    #gifs2click > * {
+        height: clamp(110px, 28vw, 136px);
+    }
+
+    #gifs2click img {
+        height: clamp(110px, 28vw, 136px) !important;
     }
 
     #whatareyoulookingat {
@@ -1603,25 +1842,35 @@ button:focus-visible {
         grid-template-areas:
             "portrait"
             "copy";
-        gap: clamp(26px, 5vw, 40px);
+        gap: clamp(36px, 7vw, 48px);
         padding: clamp(20px, 4vw, 32px) 0;
     }
 
     #photo-wrapper {
-        width: clamp(180px, 42vw, 280px);
+        width: clamp(180px, 42vw, 240px);
     }
 
     section#photo #intro-container {
         width: min(100%, 680px);
         margin-inline: auto;
-        padding: clamp(18px, 4vw, 28px);
+        padding: 0;
     }
+
 }
 
 /* ==================== MOBILE (small screens) ==================== */
 @media (width <= 600px) {
-    .main-page .black-space {
-        padding-bottom: 24px;
+    #main-page-container {
+        height: auto;
+        min-height: 150px;
+        padding-top: clamp(20px, 6vw, 28px);
+        padding-bottom: clamp(20px, 6vw, 28px);
+    }
+
+    .home-section-title {
+        font-size: clamp(1.85rem, 8vw, 2.2rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
     }
 
     .animate-lnos-text,
@@ -1639,15 +1888,10 @@ button:focus-visible {
         background-clip: text;
     }
 
-    #about-handwritten {
+    .home-section-title {
         height: auto;
-        max-width: min(85%, 520px);
+        max-width: 100%;
         transform: none !important;
-    }
-
-    #what-handwritten {
-        height: clamp(70px, 10vh, 140px);
-        max-width: min(85%, 520px);
     }
 
     img {
@@ -1749,7 +1993,7 @@ button:focus-visible {
 
 .blog-card-title {
   color: #fff;
-  font-family: Syne, sans-serif;
+  font-family: Inter, sans-serif;
   font-size: clamp(1rem, 2vw, 1.2rem);
 }
 
@@ -1806,7 +2050,7 @@ button:focus-visible {
   margin: 1.4em 0 0.6em;
   padding: 0;
   color: #fff;
-  font-family: Syne, sans-serif;
+  font-family: Inter, sans-serif;
   font-size: 1.35rem;
   text-align: left;
 }
