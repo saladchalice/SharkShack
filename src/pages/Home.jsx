@@ -8,11 +8,11 @@ const homepageCollageImages = [
   "images/photos/alley.jpg",
   "images/art/bridge.jpg",
   "images/photos/windmill.jpg",
-  "images/art/cold.jpg",
+  "images/art/icelake.jpg",
   "images/photos/montreal.jpg",
   "images/art/tangyuan.jpg",
   "images/photos/olympic.jpg",
-  "images/art/rose.jpg",
+  "images/assets/dither/coaster2.png",
   "images/photos/schweiz.jpg",
 ];
 const homepageCollageTiles = Array.from(
@@ -398,8 +398,8 @@ function Home() {
           />
           <img
             className="gallery-photo gallery-photo--four"
-            src={"C:\Users\Eddie\Desktop\coding\SharkShack\public\images\assets\dither\coaster2.png"}
-            alt="A rose"
+            src={`${import.meta.env.BASE_URL}images/assets/dither/coaster2.png`}
+            alt="Dithered coaster artwork"
             loading="lazy"
             decoding="async"
           />

@@ -1188,7 +1188,7 @@ img.scroll-widget {
     max-width: 80vw;
     margin: 0;
     color: rgb(255 255 255 / 92%);
-    font-size: clamp(3.5rem, 12vw, 7rem);
+    font-size: clamp(3.5rem, 10vw, 5rem);
 
     line-height: 0.82;
     letter-spacing: -0.07em;
